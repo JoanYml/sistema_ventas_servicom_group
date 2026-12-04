@@ -62,8 +62,8 @@ async function crear(body, ctx) {
         expires: true,
         expiration_date_from: new Date().toISOString(),
         expiration_date_to: new Date(s.expires_at).toISOString(),
-        // Sin pagos en efectivo ni agentes: tardan días y el stock se libera a los 30 minutos
-        payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }] },
+        // Sin efectivo, agentes ni banca por internet: pueden tardar días y el stock se libera a los 30 minutos
+        payment_methods: { excluded_payment_types: [{ id: "ticket" }, { id: "atm" }, { id: "bank_transfer" }] },
         metadata: { sesion: s.id }
       }
     });

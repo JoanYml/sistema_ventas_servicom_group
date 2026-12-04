@@ -163,7 +163,7 @@ function showPayment(c,q){
   <h2>Pagar con Mercado Pago</h2>
   <div class="pay-box">
     <p>Pagas en la página segura de Mercado Pago. Puedes usar:</p>
-    <ul class="pay-methods"><li>Tarjeta de crédito o débito</li><li>Yape</li><li>Saldo de Mercado Pago</li></ul>
+    <ul class="pay-methods"><li>Tarjeta de crédito</li><li>Tarjeta de débito</li><li>Saldo de Mercado Pago</li></ul>
   </div>
   <div class="checkout-totals">
     <div><span>Subtotal</span><span>${money(q.subtotal)}</span></div>

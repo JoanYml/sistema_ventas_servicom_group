@@ -44,7 +44,7 @@ function supportAnswer(message,context={}){
     return answer(`La tienda anuncia un plazo referencial de 24–48 horas.${promotion} Confirma con un encargado la cobertura, la fecha y cualquier costo de entrega aplicable a tu dirección.`,[human,{type:"cart",label:"Ver carrito"}],"shipping");
   }
   if(/\b(pago|pagos|pagar|tarjeta|tarjetas|yape|plin|transferencia|deposito|efectivo|cobro|cobraron|voucher|boleta|factura)\b/.test(text)){
-    return answer("Pagas en la página segura de Mercado Pago con tarjeta de crédito o débito, Yape o saldo de Mercado Pago. Tu pedido se confirma apenas se aprueba el pago. Nunca te pediremos datos de tarjeta por el chat.",[human],"payment");
+    return answer("Pagas en la página segura de Mercado Pago con tarjeta de crédito o débito, o con tu saldo de Mercado Pago. Tu pedido se confirma apenas se aprueba el pago. Nunca te pediremos datos de tarjeta por el chat.",[human],"payment");
   }
   if(/\b(horario|horarios|direccion|ubicacion|local|tienda fisica|abren|cierran|descuento|descuentos|cupon|cupones)\b/.test(text)){
     return answer("No tengo información confirmada sobre horarios, ubicación física ni descuentos adicionales. Un encargado puede ayudarte a confirmarlos.",[human],"policy");

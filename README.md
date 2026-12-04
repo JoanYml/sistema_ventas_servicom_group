@@ -6,7 +6,7 @@ Sistema web de venta de productos tecnológicos y gestión administrativa. La ti
 
 - Tienda con búsqueda, categorías, filtros, favoritos y detalle de productos.
 - Carrito con cantidades y avisos de cambios de precio y disponibilidad.
-- Pago con Mercado Pago (tarjeta, Yape y saldo): el pedido se crea solo cuando el pago se aprueba, con el stock reservado mientras se paga.
+- Pago con Mercado Pago (tarjeta de crédito o débito y saldo de Mercado Pago): el pedido se crea solo cuando el pago se aprueba, con el stock reservado mientras se paga.
 - Chat de preguntas frecuentes con respuestas programadas y atención de un encargado.
 - Dashboard con ventas, pedidos, ticket promedio, gráficos e inventario.
 - Gestión de productos, pedidos, empleados, usuarios y permisos.
@@ -91,7 +91,7 @@ La función [api/staff-users.js](api/staff-users.js) valida la sesión y el rol 
 
 - [api/pago.js](api/pago.js) crea el pago (Checkout Pro) con los precios de la base de datos, consulta su estado y permite cancelarlo.
 - [api/pago-webhook.js](api/pago-webhook.js) recibe los avisos de Mercado Pago. Nunca confía en el aviso: consulta el pago a Mercado Pago y solo crea el pedido si está aprobado, en soles y por el monto exacto.
-- El cliente tiene 30 minutos para pagar; después el stock reservado vuelve al catálogo. No se ofrecen pagos en efectivo o agentes porque tardan días.
+- El cliente tiene 30 minutos para pagar; después el stock reservado vuelve al catálogo. No se ofrecen pagos en efectivo, agentes ni banca por internet porque pueden tardar días.
 - **Pruebas:** usa las credenciales de prueba y paga con una cuenta compradora de prueba (Mercado Pago Developers → Cuentas de prueba) y las tarjetas de prueba. **Para cobrar de verdad**, cambia `MP_ACCESS_TOKEN` por el Access Token de producción y vuelve a desplegar.
 
 ## Accesos del equipo
