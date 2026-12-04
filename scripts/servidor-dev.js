@@ -50,6 +50,13 @@ function handle(req, res) {
     });
     return;
   }
+  if (pathname === "/api/asistente") {
+    // En local necesita AI_GATEWAY_API_KEY (o vercel env pull); si no, la tienda usa las respuestas automáticas
+    import("../api/asistente.mjs").then(m => m.default(req, res)).catch(() => {
+      if (!res.headersSent) send(res, 503, "Asistente no disponible");
+    });
+    return;
+  }
   if (pathname.startsWith("/api/")) return send(res, 404, "No encontrado");
   if (pathname.split("/").some(part => part.startsWith("."))) return send(res, 403, "Acceso denegado");
 

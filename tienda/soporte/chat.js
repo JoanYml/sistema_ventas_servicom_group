@@ -15,9 +15,9 @@
   function updateMode(){
     const human=mode==="human",handoff=mode==="handoff",closed=human&&conversation?.status==="closed";
     node("supportTitle").textContent=human?"Equipo Servicom":"Asistente Servicom";
-    node("supportSubtitle").textContent=human?"Respuestas de un encargado":"Preguntas frecuentes";
-    node("supportModeLabel").textContent=human?(closed?"Consulta cerrada":"Consulta enviada al equipo"):"Asistente automático";
-    node("supportModeSwitch").textContent=human||handoff?"Preguntas frecuentes":token?"Ver mi consulta":"Hablar con el equipo";
+    node("supportSubtitle").textContent=human?"Respuestas de un encargado":"Asistente con IA";
+    node("supportModeLabel").textContent=human?(closed?"Consulta cerrada":"Consulta enviada al equipo"):"Responde al instante · puede equivocarse";
+    node("supportModeSwitch").textContent=human||handoff?"Volver al asistente":token?"Ver mi consulta":"Hablar con el equipo";
     node("supportSuggestions").hidden=human||handoff;node("supportHandoffForm").hidden=!handoff;
     node("supportMessageForm").hidden=handoff;
     node("supportInput").placeholder=human?"Escribe un mensaje al equipo…":"Escribe tu pregunta…";
@@ -27,7 +27,7 @@
     node("supportModeSwitch").disabled=busy;
     if(closed)feedback("El equipo cerró esta consulta. Puedes volver a las preguntas frecuentes o iniciar una nueva.");
   }
-  function showBot(){mode="bot";feedback("");log.replaceChildren();remoteSignature="";updateMode();message("bot","¡Hola! Soy el asistente virtual de Servicom Group. Puedo orientarte sobre productos, compras, envíos y pedidos. Si necesitas más ayuda, puedes enviar una consulta al equipo.",[{type:"question",label:"Cómo comprar",question:"¿Cómo comprar?"},{type:"question",label:"Hablar con un encargado",question:"Hablar con un encargado"}]);node("supportInput").focus()}
+  function showBot(){mode="bot";feedback("");log.replaceChildren();remoteSignature="";updateMode();aiHistory=[];message("bot","¡Hola! Soy el asistente virtual de Servicom Group. Pregúntame por productos, precios, envíos o cómo comprar, con tus propias palabras. Si necesitas a una persona, puedes escribirle al equipo.",[{type:"question",label:"¿Qué laptop me recomiendas?",question:"¿Qué laptop me recomiendas para estudiar?"},{type:"handoff",label:"Hablar con un encargado"}]);node("supportInput").focus()}
   function renderConversation(data){
     conversation=data;
     if(mode!=="human")return;
@@ -80,13 +80,63 @@
       else if(action.type==="product"){const product=getDB().products.find(p=>p.id===action.id&&p.active);if(product)openProduct(product.id);else toast("Ese producto ya no está disponible")}
     }
   }
-  function sendBotQuestion(text){
-    if(busy)return;
-    text=String(text).trim().slice(0,1000);if(!text)return;
-    message("customer",text);
+  // Respuestas automáticas de siempre (sin IA)
+  function answerLocally(text){
     const result=supportAnswer(text,{products:getDB().products,orders:getDB().orders,freeShippingThreshold:freeShippingThreshold()});
     if(result.topic!=="human"&&result.topic!=="greeting"&&result.topic!=="thanks")lastQuestion=text;
-    message("bot",result.text,result.actions);feedback("");
+    message("bot",result.text,result.actions);
+  }
+  // Botones para abrir los productos que nombra la IA y para hablar con el equipo
+  function aiActions(text){
+    const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const said=norm(text),actions=[];
+    for(const p of getDB().products.filter(p=>p.active).sort((a,b)=>b.name.length-a.name.length)){
+      if(actions.length>=3)break;
+      if(said.includes(norm(p.name))&&!actions.some(a=>a.id===p.id))actions.push({type:"product",id:p.id,label:`Ver ${p.name}`});
+    }
+    if(/hablar con el equipo|un encargado|el equipo te/i.test(text))actions.push({type:"handoff",label:"Hablar con el equipo"});
+    return actions;
+  }
+  // Asistente con IA (api/asistente.mjs). Si no responde, se usan las respuestas automáticas.
+  let aiHistory=[],aiFailures=0;
+  async function sendBotQuestion(text){
+    if(busy)return;
+    text=String(text).trim().slice(0,800);if(!text)return;
+    message("customer",text);feedback("");
+    if(aiFailures>=2||!window.fetch||!window.ReadableStream){answerLocally(text);return}
+    lastQuestion=text;
+    aiHistory.push({role:"user",content:text});aiHistory=aiHistory.slice(-10);
+    busy=true;updateMode();
+    const entry=document.createElement("div");entry.className="support-message support-message-bot is-typing";
+    const label=document.createElement("small");label.textContent="Asistente virtual";
+    const body=document.createElement("p");body.innerHTML='<span class="typing-dots" aria-label="Escribiendo"><i></i><i></i><i></i></span>';
+    entry.append(label,body);log.append(entry);scrollBottom();
+    let answer="";
+    try{
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+      const res=await fetch("/api/asistente",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:aiHistory}),signal:controller.signal});
+      if(res.status===429){
+        clearTimeout(timer);entry.remove();aiHistory.pop();
+        const data=await res.json().catch(()=>({}));
+        message("bot",data.error?.message||"Enviaste muchos mensajes seguidos. Espera unos minutos.",[{type:"handoff",label:"Hablar con el equipo"}]);return;
+      }
+      if(!res.ok||!res.body)throw new Error(`HTTP ${res.status}`);
+      const reader=res.body.getReader(),decoder=new TextDecoder();
+      entry.classList.remove("is-typing");body.textContent="";
+      for(;;){const {value,done}=await reader.read();if(done)break;answer+=decoder.decode(value,{stream:true});body.textContent=answer;scrollBottom()}
+      clearTimeout(timer);
+      answer=answer.trim();
+      if(!answer)throw new Error("Respuesta vacía");
+      aiFailures=0;aiHistory.push({role:"assistant",content:answer.slice(0,800)});
+      const actions=aiActions(answer);
+      if(actions.length){const controls=document.createElement("div");controls.className="support-message-actions";for(const action of actions){const button=document.createElement("button");button.type="button";button.textContent=action.label;button.onclick=()=>runAction(action);controls.append(button)}entry.append(controls)}
+      scrollBottom();
+    }catch(error){
+      console.warn("Asistente con IA no disponible:",error);
+      aiFailures++;aiHistory.pop();
+      if(answer){body.textContent=answer;feedback("La respuesta se cortó. Puedes volver a preguntar.")}
+      else{entry.remove();answerLocally(text)}
+    }finally{busy=false;updateMode();const input=node("supportInput");if(!input.disabled)input.focus({preventScroll:true})}
   }
   node("supportToggle").onclick=()=>panel.hidden?openChat():closeChat();node("supportClose").onclick=()=>closeChat();
   node("supportModeSwitch").onclick=()=>mode==="bot"?handoff():showBot();node("supportRequestCancel").onclick=showBot;
