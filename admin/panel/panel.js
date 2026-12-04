@@ -139,29 +139,60 @@ function renderOrderStatusChart(m){
   $("#orderStatusChart").innerHTML=`<div class="status-chart"><svg viewBox="0 0 140 140" role="img" aria-label="Distribución de ${count} pedidos por estado"><g transform="rotate(-90 70 70)">${segments}</g><text x="70" y="68" text-anchor="middle" class="donut-value">${count}</text><text x="70" y="87" text-anchor="middle" class="donut-label">pedidos</text></svg><ul class="status-legend">${m.statuses.map((s,i)=>`<li><span class="status-dot status-color-${i}"></span><span>${s.name}</span><b>${s.count}</b><small>${Math.round(s.count/count*100)}%</small></li>`).join("")}</ul></div>`;
 }
 
-// Pronóstico: próximos 30 días y cierre del mes
+// Pronóstico filtrable: plazo, categoría, producto y medida (soles o unidades)
+const DASH_FORECAST_KEY="servicom_dashboard_forecast";
+let dashboardForecastFilter=(()=>{try{return{horizon:30,category:"all",product:"all",metric:"revenue",...JSON.parse(localStorage.getItem(DASH_FORECAST_KEY)||"{}")}}catch{return{horizon:30,category:"all",product:"all",metric:"revenue"}}})();
+function saveForecastFilter(){try{localStorage.setItem(DASH_FORECAST_KEY,JSON.stringify(dashboardForecastFilter))}catch{}}
+function forecastValue(v,metric){return metric==="units"?`${Math.round(v).toLocaleString("es-PE")} ${Math.round(v)===1?"unidad":"unidades"}`:money(v)}
+function renderForecastFilters(m,catalog){
+  const f=dashboardForecastFilter,cats=[...new Set(catalog.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,"es"));
+  if(f.category!=="all"&&!cats.includes(f.category))f.category="all";
+  const products=catalog.filter(p=>f.category==="all"||p.category===f.category);
+  if(f.product!=="all"&&!products.some(p=>p.id===String(f.product)))f.product="all";
+  if(!DASH_HORIZONS.includes(Number(f.horizon)))f.horizon=30;
+  $("#forecastFilters").innerHTML=`
+    <label>Plazo<select data-forecast="horizon">${DASH_HORIZONS.map(h=>`<option value="${h}" ${h===Number(f.horizon)?"selected":""}>Próximos ${h} días</option>`).join("")}</select></label>
+    <label>Categoría<select data-forecast="category"><option value="all">Todas</option>${cats.map(c=>`<option value="${escapeHTML(c)}" ${c===f.category?"selected":""}>${escapeHTML(c)}</option>`).join("")}</select></label>
+    <label>Producto<select data-forecast="product"><option value="all">${f.category==="all"?"Todos":"Toda la categoría"}</option>${products.map(p=>`<option value="${escapeHTML(p.id)}" ${p.id===String(f.product)?"selected":""}>${escapeHTML(p.name)}</option>`).join("")}</select></label>
+    <div class="segmented" role="group" aria-label="Medida del pronóstico"><button type="button" data-forecast-metric="revenue" aria-pressed="${f.metric!=="units"}">Soles</button><button type="button" data-forecast-metric="units" aria-pressed="${f.metric==="units"}">Unidades</button></div>`;
+  $("#forecastFilters").querySelectorAll("[data-forecast]").forEach(sel=>sel.onchange=()=>{
+    const k=sel.dataset.forecast;
+    dashboardForecastFilter[k]=k==="horizon"?Number(sel.value):sel.value;
+    if(k==="category")dashboardForecastFilter.product="all";
+    saveForecastFilter();renderForecast(m);
+  });
+  $("#forecastFilters").querySelectorAll("[data-forecast-metric]").forEach(btn=>btn.onclick=()=>{dashboardForecastFilter.metric=btn.dataset.forecastMetric;saveForecastFilter();renderForecast(m)});
+}
 function renderForecast(m){
-  const f=m.forecast,box=$("#forecast");
-  if(!f.ok){box.innerHTML=dashboardEmpty("Aún no se puede estimar",f.reason);return}
+  const box=$("#forecast"),filter=dashboardForecastFilter;
+  const {main:f,other,metric,catalog}=forecastForFilter(m,{...filter,horizon:Number(filter.horizon)});
+  renderForecastFilters(m,catalog);
+  const scope=filter.product!=="all"?catalog.find(p=>p.id===String(filter.product))?.name:filter.category!=="all"?`categoría ${filter.category}`:"toda la tienda";
+  if(!f.ok){box.innerHTML=dashboardEmpty(`Aún no se puede estimar para ${escapeHTML(scope||"esta selección")}`,f.reason);return}
+  const fmt=v=>forecastValue(v,metric),h=f.horizon;
   const conf={alta:"Confianza alta: hay varias semanas de ventas parejas.",media:"Confianza media: las ventas varían de una semana a otra.",baja:"Confianza baja: hay pocas semanas de datos o las ventas cambian mucho."}[f.confidence];
   const all=[...f.weeks.map(w=>({...w,kind:"actual"})),...f.ahead.map(w=>({...w,kind:"forecast"}))];
-  const w=520,h=200,left=48,right=10,top=12,bottom=30,n=all.length;
-  const max=Math.max(1,...all.map(x=>x.high??x.total));
-  const slot=(w-left-right)/n,bw=Math.min(26,slot*0.62),x=i=>left+slot*i+(slot-bw)/2,y=v=>h-bottom-v/max*(h-top-bottom);
-  const ticks=[0,1,2].map(i=>{const v=max*i/2,at=y(v);return `<line x1="${left}" x2="${w-right}" y1="${at}" y2="${at}" class="chart-grid"/><text x="${left-6}" y="${at+4}" text-anchor="end">${dashboardCompact(v)}</text>`}).join("");
-  const bars=all.map((b,i)=>`<g><rect class="${b.kind==="actual"?"forecast-actual":"forecast-next"}" x="${x(i)}" y="${y(b.total)}" width="${bw}" height="${Math.max(1,h-bottom-y(b.total))}" rx="3"/>${b.kind==="forecast"?`<line class="forecast-whisker" x1="${x(i)+bw/2}" x2="${x(i)+bw/2}" y1="${y(b.high)}" y2="${y(b.low)}"/>`:""}<title>${escapeHTML(`${b.kind==="actual"?"Semana":"Pronóstico, semana"} del ${dashboardDate(b.from)} al ${dashboardDate(b.to)}: ${money(b.total)}${b.kind==="forecast"?` (entre ${money(b.low)} y ${money(b.high)})`:""}`)}</title></g>`).join("");
+  const w=560,ht=200,left=48,right=10,top=12,bottom=30,n=all.length;
+  const max=Math.max(metric==="units"?1:1,...all.map(x=>x.high??x.total));
+  const slot=(w-left-right)/n,bw=Math.min(26,slot*0.62),x=i=>left+slot*i+(slot-bw)/2,y=v=>ht-bottom-v/max*(ht-top-bottom);
+  const tick=v=>metric==="units"?Math.round(v).toLocaleString("es-PE"):dashboardCompact(v);
+  const ticks=[0,1,2].map(i=>{const v=max*i/2,at=y(v);return `<line x1="${left}" x2="${w-right}" y1="${at}" y2="${at}" class="chart-grid"/><text x="${left-6}" y="${at+4}" text-anchor="end">${tick(v)}</text>`}).join("");
+  const bars=all.map((b,i)=>`<g><rect class="${b.kind==="actual"?"forecast-actual":"forecast-next"}" x="${x(i)}" y="${y(b.total)}" width="${bw}" height="${Math.max(1,ht-bottom-y(b.total))}" rx="3"/>${b.kind==="forecast"?`<line class="forecast-whisker" x1="${x(i)+bw/2}" x2="${x(i)+bw/2}" y1="${y(b.high)}" y2="${y(b.low)}"/>`:""}<title>${escapeHTML(`${b.kind==="actual"?"Semana":"Pronóstico, semana"} del ${dashboardDate(b.from)} al ${dashboardDate(b.to)}: ${fmt(b.total)}${b.kind==="forecast"?` (entre ${fmt(b.low)} y ${fmt(b.high)})`:""}`)}</title></g>`).join("");
   const split=left+slot*f.weeks.length;
-  const trend=f.trendPct===null?"":`<span class="stat-trend ${f.trendPct>0?"up":f.trendPct<0?"down":"neutral"}">${f.trendPct>0?"↗ +":f.trendPct<0?"↘ ":"— "}${f.trendPct.toLocaleString("es-PE",{maximumFractionDigits:1})}% <span>vs. últimos 30 días (${money(f.last30)})</span></span>`;
+  const trend=f.trendPct===null?"":`<span class="stat-trend ${f.trendPct>0?"up":f.trendPct<0?"down":"neutral"}">${f.trendPct>0?"↗ +":f.trendPct<0?"↘ ":"— "}${f.trendPct.toLocaleString("es-PE",{maximumFractionDigits:1})}% <span>vs. últimos ${h} días (${fmt(f.last)})</span></span>`;
+  const otherText=other.ok?(metric==="units"?`≈ ${money(other.next.total)}`:`≈ ${forecastValue(other.next.total,"units")}`):"";
+  const extra=[otherText,metric!=="units"&&f.next.orders?`unos ${f.next.orders} pedidos`:""].filter(Boolean).join(" · ");
+  const idle=f.idleDays>=7?` No hubo ventas en ${f.idleDays>=14?`las últimas ${Math.floor(f.idleDays/7)} semanas`:"la última semana"}${f.idleDays%7&&f.idleDays<14?"":""}, y eso baja la estimación.`:"";
   box.innerHTML=`<div class="forecast-layout">
     <div class="forecast-figures">
-      <div class="forecast-figure"><small>Ventas esperadas · próximos 30 días</small><strong>${money(f.next30.total)}</strong><span class="forecast-range">Entre ${money(f.next30.low)} y ${money(f.next30.high)}${f.next30.orders?` · unos ${f.next30.orders} pedidos`:""}</span>${trend}</div>
-      <div class="forecast-figure"><small>Cierre estimado de ${escapeHTML(f.month.label)}</small><strong>${money(f.month.total)}</strong><span class="forecast-range">${money(f.month.actual)} vendidos hasta hoy${f.month.restDays?` + ${money(f.month.rest)} estimados en ${f.month.restDays} ${f.month.restDays===1?"día":"días"}`:""}</span></div>
-      <p class="forecast-note"><span class="confidence-pill ${f.confidence}">Confianza ${f.confidence}</span> ${conf}${f.idleDays>=7?` No hay ventas en los últimos ${f.idleDays} días, y eso baja la estimación.`:""}</p>
+      <div class="forecast-figure"><small>${metric==="units"?"Unidades esperadas":"Ventas esperadas"} · próximos ${h} días · ${escapeHTML(scope)}</small><strong>${fmt(f.next.total)}</strong><span class="forecast-range">Entre ${fmt(f.next.low)} y ${fmt(f.next.high)}${extra?` · ${extra}`:""}</span>${trend}</div>
+      <div class="forecast-figure"><small>Cierre estimado de ${escapeHTML(f.month.label)}</small><strong>${fmt(f.month.total)}</strong><span class="forecast-range">${fmt(f.month.actual)} hasta hoy${f.month.restDays?` + ${fmt(f.month.rest)} estimados en ${f.month.restDays} ${f.month.restDays===1?"día":"días"}`:""}</span></div>
+      <p class="forecast-note"><span class="confidence-pill ${f.confidence}">Confianza ${f.confidence}</span> ${conf}${idle}</p>
     </div>
-    <div class="forecast-chart"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Ventas de las últimas ${f.weeks.length} semanas y pronóstico de las próximas 4">${ticks}<line class="forecast-split" x1="${split}" x2="${split}" y1="${top}" y2="${h-bottom}"/>${bars}<text x="${left}" y="${h-8}">${escapeHTML(dashboardDate(f.weeks[0].from))}</text><text x="${split+4}" y="${h-8}">Próximas semanas</text></svg>
-      <div class="chart-legend"><span><i class="key-actual"></i>Ventas por semana</span><span><i class="key-forecast"></i>Pronóstico (con margen)</span></div></div>
+    <div class="forecast-chart"><svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="Últimas ${f.weeks.length} semanas y pronóstico de las próximas ${f.ahead.length}">${ticks}<line class="forecast-split" x1="${split}" x2="${split}" y1="${top}" y2="${ht-bottom}"/>${bars}<text x="${left}" y="${ht-8}">${escapeHTML(dashboardDate(f.weeks[0].from))}</text><text x="${Math.min(split+4,w-120)}" y="${ht-8}">Próximas semanas</text></svg>
+      <div class="chart-legend"><span><i class="key-actual"></i>${metric==="units"?"Unidades por semana":"Ventas por semana"}</span><span><i class="key-forecast"></i>Pronóstico (con margen)</span></div></div>
   </div>
-  <p class="forecast-method">Cómo se calcula: con las ventas semanales del último año (pesan más las 4 más recientes) y la tendencia de hasta 12 semanas. No depende del rango elegido arriba. El margen muestra dónde caería la venta 8 de cada 10 veces según los aciertos del método en semanas pasadas.</p>`;
+  <p class="forecast-method">Cómo se calcula: con las ventas semanales del último año de ${escapeHTML(scope)} (pesan más las 4 más recientes) y la tendencia de hasta 12 semanas. Cuenta el importe de los productos, sin envíos, y no depende del rango elegido arriba. El margen muestra dónde caería la venta 8 de cada 10 veces según los aciertos del método en semanas pasadas.</p>`;
 }
 
 // Productos más vendidos
@@ -206,8 +237,40 @@ function renderRestock(m){
   const label={out:"Agotado",urgent:"Urgente",soon:"Pronto"};
   if(!list.length){$("#restock").innerHTML=dashboardEmpty("Nada urgente por comprar","Con el ritmo de ventas actual, todo el stock alcanza para más de 30 días.");return}
   const perWeek=d=>{const v=d*7;return v>=1?`${v.toLocaleString("es-PE",{maximumFractionDigits:1})} por semana`:`${(d*30).toLocaleString("es-PE",{maximumFractionDigits:1})} por mes`};
-  $("#restock").innerHTML=`<div class="table-wrap"><table class="restock-table"><thead><tr><th>Producto</th><th>Stock</th><th>Se vende</th><th>Alcanza para</th><th>Comprar</th></tr></thead><tbody>${list.map(p=>`<tr><td><b>${escapeHTML(p.name)}</b><span class="order-cell-secondary">${escapeHTML(p.category)}</span></td><td>${p.stock}</td><td>${perWeek(p.daily)}</td><td><span class="restock-pill ${p.level}">${p.level==="out"?label.out:`${Math.floor(p.cover)} días · ${label[p.level]}`}</span></td><td><b>${p.suggested}</b> uds.</td></tr>`).join("")}</tbody></table></div>
+  $("#restock").innerHTML=`<div class="table-wrap"><table class="restock-table"><thead><tr><th>Producto</th><th>Stock</th><th>Se vende</th><th>Alcanza para</th><th>Comprar</th>${staffCan('productos')?'<th><span class="sr-only">Acciones</span></th>':""}</tr></thead><tbody>${list.map(p=>`<tr><td><b>${escapeHTML(p.name)}</b><span class="order-cell-secondary">${escapeHTML(p.category)}</span></td><td>${p.stock}</td><td>${perWeek(p.daily)}</td><td><span class="restock-pill ${p.level}">${p.level==="out"?label.out:`${Math.floor(p.cover)} días · ${label[p.level]}`}</span></td><td><b>${p.suggested}</b> uds.</td>${staffCan('productos')?`<td><button class="mini-btn restock-btn" type="button" data-restock="${escapeHTML(p.id)}" data-suggested="${p.suggested}">Reponer →</button></td>`:""}</tr>`).join("")}</tbody></table></div>
     <p class="empty-note">Sugerido para cubrir 30 días de ventas más 7 de reserva, según lo vendido en los últimos 30 y 90 días${m.forecast.ok&&m.forecast.trendPct!==null?` y la tendencia del pronóstico (${m.forecast.trendPct>0?"+":""}${m.forecast.trendPct.toLocaleString("es-PE",{maximumFractionDigits:0})}%)`:""}.</p>`;
+  document.querySelectorAll("[data-restock]").forEach(b=>b.onclick=()=>openRestock(Number(b.dataset.restock),Number(b.dataset.suggested)));
+}
+// Lleva a Productos con el producto filtrado y su stock listo para actualizar
+function openRestock(id,suggested){
+  if(!staffCan('productos'))return;
+  const p=getDB().products.find(x=>x.id===id);
+  if(!p)return toast("Ese producto ya no está en el catálogo");
+  clearProductFilters();$("#filterName").value=p.name;renderProductsTable();
+  location.hash="productos";showView("productos");
+  const box=$("#restockNotice");
+  box.hidden=false;
+  box.innerHTML=`<div><b>Reposición de ${escapeHTML(p.name)}</b><p>Stock actual: ${p.stock} uds. Sugerido comprar: <b>${suggested} uds.</b> Cuando llegue la mercadería, escribe el nuevo stock en la tabla o súmalo con el botón.</p></div>
+    <div class="restock-notice-actions">${suggested>0?`<button class="primary-btn" type="button" id="restockAdd">Recibí ${suggested}: stock a ${p.stock+suggested}</button>`:""}${staffCan('contabilidad')?'<a class="secondary-btn" href="#contabilidad">Registrar la compra</a>':""}<button class="ghost-btn" type="button" id="restockClose">Cerrar</button></div>`;
+  $("#restockClose").onclick=()=>{box.hidden=true;box.innerHTML=""};
+  const add=$("#restockAdd");
+  if(add)add.onclick=async()=>{
+    const current=getDB().products.find(x=>x.id===id);
+    if(!current)return;
+    if(!confirm(`¿Sumar ${suggested} unidades a «${current.name}»? El stock pasará de ${current.stock} a ${current.stock+suggested}.`))return;
+    add.disabled=true;
+    await updateProduct(id,"stock",current.stock+suggested);
+    box.hidden=true;box.innerHTML="";
+  };
+  requestAnimationFrame(()=>{
+    const row=document.querySelector(`#productsTable tr[data-product-id="${id}"]`);
+    if(!row)return;
+    row.classList.add("row-highlight");
+    row.scrollIntoView({behavior:"smooth",block:"center"});
+    const input=row.querySelector(".stock-cell input");
+    if(input){input.focus({preventScroll:true});input.select()}
+    setTimeout(()=>row.classList.remove("row-highlight"),2600);
+  });
 }
 function renderRecentOrders(m){
   const title=$('#dashboardRecentTitle'),note=$('#dashboardRecentNote');

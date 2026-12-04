@@ -41,7 +41,7 @@
       <section class="admin-card sales-card"><div class="section-head compact"><div><p class="eyebrow">Evolución del negocio</p><h2 id="salesTitle">Ventas por día</h2><p id="salesRange"></p></div></div><div id="salesChart"></div></section>
       <section class="admin-card"><div class="section-head compact"><div><h2>Estado de pedidos</h2><p>Pedidos del período por etapa.</p></div></div><div id="orderStatusChart"></div></section>
     </div>
-    <section class="admin-card forecast-card"><div class="section-head compact"><div><p class="eyebrow">Pronóstico</p><h2>Ventas esperadas</h2><p>Estimación según cómo se vendió en las semanas anteriores.</p></div></div><div id="forecast"></div></section>
+    <section class="admin-card forecast-card"><div class="section-head compact"><div><p class="eyebrow">Pronóstico</p><h2>Ventas esperadas</h2><p>Estimación según cómo se vendió en las semanas anteriores.</p></div></div><div class="forecast-filters" id="forecastFilters"></div><div id="forecast"></div></section>
     <div class="dash-grid dash-grid-wide">
       <section class="admin-card"><div class="section-head compact"><div><h2>Productos más vendidos</h2><p>Ranking del período seleccionado.</p></div><div class="segmented" role="group" aria-label="Ordenar productos"><button type="button" data-product-sort="qty" aria-pressed="true">Por unidades</button><button type="button" data-product-sort="revenue" aria-pressed="false">Por importe</button></div></div><div id="topProducts"></div></section>
       <section class="admin-card"><div class="section-head compact"><div><h2>Ventas por categoría</h2><p>Importe vendido y participación.</p></div></div><div id="categorySales"></div></section>
@@ -62,6 +62,7 @@
   </div>
 </section>
 <section class="admin-view hidden" data-panel="productos"><div class="admin-title"><div><p class="eyebrow">Catálogo</p><h1>Productos</h1><p>Todos los productos del catálogo. Filtra por nombre, categoría o stock y edita cada producto.</p></div><button id="addProduct" class="primary-btn">+ Nuevo producto</button></div>
+<div id="restockNotice" class="restock-notice" role="status" hidden></div>
 <section class="admin-card"><div class="product-filters">
 <label class="filter-field filter-search">Buscar por nombre<input id="filterName" type="search" placeholder="Ej. Laptop" autocomplete="off"></label>
 <label class="filter-field">Categoría<select id="filterCategory"></select></label>

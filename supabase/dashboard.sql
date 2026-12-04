@@ -27,6 +27,8 @@ declare
   v_products   jsonb;
   v_history    jsonb;
   v_velocity   jsonb;
+  v_pweeks     jsonb;
+  v_pmonth     jsonb;
   v_recent     jsonb := '[]'::jsonb;
   v_purchases  jsonb := '[]'::jsonb;
   v_prev_purch numeric := 0;
@@ -131,6 +133,34 @@ begin
     group by p.id
   ) q;
 
+  -- Ventas semanales por producto del último año (para filtrar el pronóstico).
+  -- w = 0 es la semana más antigua y w = 51 la que termina hoy.
+  select coalesce(jsonb_agg(to_jsonb(q)), '[]'::jsonb)
+    into v_pweeks
+  from (
+    select coalesce(i->>'id', 'n:' || (i->>'name')) as id,
+           51 - ((v_today - (o.created_at at time zone 'America/Lima')::date) / 7) as w,
+           max(i->>'name') as name,
+           sum((i->>'qty')::numeric * (i->>'price')::numeric) as revenue,
+           sum((i->>'qty')::numeric) as units
+    from public.orders o cross join lateral jsonb_array_elements(o.items) i
+    where o.created_at <= now() and (o.created_at at time zone 'America/Lima')::date > v_today - 364
+    group by 1, 2
+  ) q;
+
+  -- Lo vendido por producto en lo que va del mes (cierre estimado del mes)
+  select coalesce(jsonb_agg(to_jsonb(q)), '[]'::jsonb)
+    into v_pmonth
+  from (
+    select coalesce(i->>'id', 'n:' || (i->>'name')) as id,
+           max(i->>'name') as name,
+           sum((i->>'qty')::numeric * (i->>'price')::numeric) as revenue,
+           sum((i->>'qty')::numeric) as units
+    from public.orders o cross join lateral jsonb_array_elements(o.items) i
+    where o.created_at <= now() and (o.created_at at time zone 'America/Lima')::date >= date_trunc('month', v_today)::date
+    group by 1
+  ) q;
+
   -- Últimos pedidos del rango: solo el dueño ve nombres de clientes
   if v_is_owner then
     select coalesce(jsonb_agg(to_jsonb(q) order by q.date desc), '[]'::jsonb) into v_recent
@@ -177,7 +207,7 @@ begin
     'from', p_from, 'to', p_to, 'days', v_days, 'today', v_today,
     'prevFrom', v_prev_from, 'prevTo', v_prev_to,
     'series', v_series, 'previous', v_prev, 'statuses', v_statuses, 'products', v_products,
-    'history', v_history, 'velocity', v_velocity, 'recent', v_recent, 'owner', v_is_owner,
+    'history', v_history, 'velocity', v_velocity, 'productWeeks', v_pweeks, 'productMonth', v_pmonth, 'recent', v_recent, 'owner', v_is_owner,
     'purchases', v_purchases, 'previousPurchases', v_prev_purch, 'purchasesByAccount', v_purch_by,
     'financeInstalled', v_has_finance,
     'inventory', v_inventory, 'lowStock', v_low, 'categories', v_categories,

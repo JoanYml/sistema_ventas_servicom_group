@@ -566,3 +566,28 @@ a.dashboard-alert:hover,button.dashboard-alert:hover{border-color:var(--chart-ac
   .mobile-cards .ranking-product{align-items:flex-start}
 }
 @media (max-width:340px){.dashboard-kpis{grid-template-columns:minmax(0,1fr)}}
+
+/* Filtros del pronóstico */
+.forecast-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin:0 0 18px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2)}
+.forecast-filters label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.forecast-filters select{min-height:38px;min-width:150px;max-width:240px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600}
+.forecast-filters .segmented{background:var(--surface)}
+.forecast-filters .segmented button[aria-pressed=true]{background:var(--brand-soft)}
+.forecast-figure small{text-transform:none}
+
+/* Reposición: botón y aviso en Productos */
+.restock-btn{white-space:nowrap;color:var(--brand);font-weight:700}
+.restock-notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 18px;padding:16px 18px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));background:var(--brand-soft);animation:subeSuave .3s var(--ease-out)}
+.restock-notice[hidden]{display:none}
+.restock-notice b{color:var(--ink)}
+.restock-notice p{margin:4px 0 0;font-size:13.5px;color:var(--text)}
+.restock-notice-actions{display:flex;flex-wrap:wrap;gap:8px}
+.restock-notice-actions>*{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none}
+#productsTable tr.row-highlight td{animation:filaResaltada 2.6s ease-out}
+@keyframes filaResaltada{0%,40%{background:color-mix(in srgb,var(--lime) 30%,transparent)}100%{background:transparent}}
+@media (max-width:700px){
+  .forecast-filters{padding:12px}
+  .forecast-filters label{flex:1 1 140px}
+  .forecast-filters select{min-width:0;max-width:none;width:100%}
+  .restock-notice-actions>*{flex:1 1 auto;justify-content:center}
+}
