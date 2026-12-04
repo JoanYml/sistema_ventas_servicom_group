@@ -50,6 +50,8 @@ create policy store_settings_admin on public.store_settings
 grant select on public.delivery_options, public.store_settings to anon, authenticated;
 grant insert, update, delete on public.delivery_options to authenticated;
 grant update on public.store_settings to authenticated;
+-- Supabase da permisos de escritura por defecto: los visitantes solo deben leer
+revoke insert, update, delete, truncate, references, trigger on public.delivery_options, public.store_settings from anon;
 
 -- Tarifas y sucursales de ejemplo: cámbialas desde el panel
 insert into public.delivery_options (kind, name, price, detail, sort) values
