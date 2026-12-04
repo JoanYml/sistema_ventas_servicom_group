@@ -142,4 +142,4 @@ En Administración → Productos se pueden cargar imágenes y completar las cara
 - [Administración de cuentas e historial](docs/usuarios-del-panel.md).
 - [Empleados y contabilidad](docs/gestion-empresarial.md).
 - [Ventas y compras](docs/ventas-y-compras.md).
-- [Carga opcional de 120 ventas de demostración](docs/ventas-de-demostracion.md).
+- [Carga opcional de ventas y compras de demostración](docs/ventas-de-demostracion.md): un año de pedidos y reposiciones a proveedores.

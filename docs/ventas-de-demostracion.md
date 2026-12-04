@@ -15,3 +15,13 @@ Los clientes son ficticios y los pedidos llevan identificadores `DEMO-VENTA-0001
 La carga usa la integración normal de pedidos: sus importes también se incluyen como **Ingreso general en Contabilidad**. Si un mes está cerrado o la cuenta de destino no está disponible, el ingreso queda pendiente con su incidencia. Revísalo en Contabilidad → Ventas; el script no reabre períodos ni cambia tu configuración.
 
 Puedes ejecutar el archivo otra vez: los pedidos existentes conservan sus fechas, estados e importes y no se duplican sus asientos. Las fechas se calculan en la primera carga según **America/Lima**; repetirlo semanas después no desplaza el historial. Los pedidos con registro contable tienen la misma protección contra eliminación que los demás. El lote es opcional y no forma parte del despliegue automático.
+
+## Un año completo de ventas y compras
+
+[supabase/compras_ventas_demo.sql](../supabase/compras_ventas_demo.sql) completa la demostración para que todas las vistas del dashboard tengan datos:
+
+- **Ventas** `DEMO-VENTA-0121` en adelante, del 4/12/2025 al 4/12/2026, con temporadas de Perú (campaña escolar, gratificaciones, Cyber, Navidad), más ventas los sábados y crecimiento durante el año. Rellena los días que el primer lote dejó vacíos, con envío por distrito o recojo en sucursal.
+- **Compras** `DEMO-COMPRA-0001` en adelante: reposición quincenal a tres proveedores ficticios por cerca del 70 % de lo vendido de sus categorías, pagada desde Bancos a Inventario al costo. Aparecen en Contabilidad y en "Compras" del dashboard.
+
+Ejecútalo después de `ventas_demo.sql`. Se puede repetir sin duplicar nada. No cambia el stock ni usa productos de menos de S/ 10.
+
