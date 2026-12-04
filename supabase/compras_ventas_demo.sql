@@ -16,6 +16,9 @@
 --   quincenal por proveedor ficticio, por un costo cercano al 70 % de lo
 --   vendido de sus categorías, pagadas desde Bancos a Inventario al costo.
 --
+--  Contabilidad: capital inicial, costo de ventas mensual, gastos de
+--   alquiler, servicios y sueldos por sucursal y depósitos de caja al banco.
+--
 --  Todo lleva el prefijo DEMO para poder reconocerlo o quitarlo después.
 -- ============================================================
 begin;
@@ -235,6 +238,100 @@ begin
 end;
 $demo$;
 
+-- ---------- COSTO DE VENTAS, GASTOS Y BANCOS ----------
+-- Completa la contabilidad de la demostración:
+--  · Capital inicial depositado en Bancos (DEMO-CAPITAL).
+--  · Costo de ventas mensual: pasa de Inventario a Costo de ventas el 68 %
+--    de lo vendido en el mes (DEMO-COSTO-AAAA-MM). El mes en curso se
+--    registra hasta el día de la carga.
+--  · Gastos mensuales por sucursal, pagados desde Bancos: alquiler (día 1),
+--    luz/agua/internet (día 15) y sueldos (fin de mes) (DEMO-GASTO-…).
+--  · Depósito mensual de Caja a Bancos del 95 % de lo vendido (DEMO-DEPOSITO-AAAA-MM).
+do $demo2$
+declare
+  v_to       date := least(date '2026-12-04', (now() at time zone 'America/Lima')::date);
+  v_month    date;
+  v_last     date;
+  v_date     date;
+  v_amount   numeric(14,2);
+  v_ref      text;
+  v_b        record;
+  v_g        record;
+  v_written  integer := 0;
+begin
+  perform pg_advisory_xact_lock(hashtext('servicom_demo_compras_ventas_v1')::bigint);
+
+  if not exists (select 1 from public.finance_journals where reference = 'DEMO-CAPITAL') then
+    perform public.finance_write_entry(null, date '2025-12-01', 'Aporte de capital inicial (demostración)', 'DEMO-CAPITAL',
+      jsonb_build_array(jsonb_build_object('account_code','1100','debit',80000,'credit',0),
+                        jsonb_build_object('account_code','3000','debit',0,'credit',80000)),
+      md5('servicom-demo-capital')::uuid, null);
+    v_written := v_written + 1;
+  end if;
+
+  v_month := date '2025-12-01';
+  while v_month <= v_to loop
+    v_last := least((v_month + interval '1 month' - interval '1 day')::date, v_to);
+
+    -- Costo de la mercadería vendida en el mes
+    v_ref := 'DEMO-COSTO-' || to_char(v_month, 'YYYY-MM');
+    if not exists (select 1 from public.finance_journals where reference = v_ref) then
+      select round(coalesce(sum((i->>'price')::numeric * (i->>'qty')::int), 0) * 0.68, 2) into v_amount
+        from public.orders o, jsonb_array_elements(o.items) i
+       where (o.created_at at time zone 'America/Lima')::date between v_month and v_last
+         and (i->>'price')::numeric >= 10;
+      if v_amount > 0 then
+        perform public.finance_write_entry(null, v_last,
+          'Costo de la mercadería vendida · ' || to_char(v_month, 'MM/YYYY') || ' (demostración)', v_ref,
+          jsonb_build_array(jsonb_build_object('account_code','5000','debit',v_amount,'credit',0),
+                            jsonb_build_object('account_code','1400','debit',0,'credit',v_amount)),
+          md5('servicom-demo-' || v_ref)::uuid, null);
+        v_written := v_written + 1;
+      end if;
+    end if;
+
+    -- Gastos por sucursal
+    for v_b in select id, name, row_number() over (order by name) as n from public.branches where active loop
+      for v_g in select * from (values
+          ('ALQ', '5200', 'Alquiler del local',  0,  case when v_b.n = 1 then 1200 else 1000 end),
+          ('SRV', '5300', 'Luz, agua e internet', 14, 250 + (abs(hashtext('srv' || v_month || v_b.n)) % 120)),
+          ('PER', '5100', 'Sueldos del personal', 27, case when v_b.n = 1 then 2200 else 1900 end)
+        ) as g(code, account, label, day_offset, amount)
+      loop
+        v_date := v_month + v_g.day_offset;
+        continue when v_date > v_to;
+        v_ref := 'DEMO-GASTO-' || to_char(v_month, 'YYYY-MM') || '-' || v_g.code || v_b.n;
+        continue when exists (select 1 from public.finance_journals where reference = v_ref);
+        perform public.finance_write_entry(v_b.id, v_date,
+          v_g.label || ' · ' || v_b.name || ' · ' || to_char(v_month, 'MM/YYYY') || ' (demostración)', v_ref,
+          jsonb_build_array(jsonb_build_object('account_code', v_g.account, 'debit', v_g.amount::numeric, 'credit', 0),
+                            jsonb_build_object('account_code', '1100', 'debit', 0, 'credit', v_g.amount::numeric)),
+          md5('servicom-demo-' || v_ref)::uuid, null);
+        v_written := v_written + 1;
+      end loop;
+    end loop;
+
+    -- Depósito de ventas en efectivo (último día del mes)
+    v_date := (v_month + interval '1 month' - interval '1 day')::date;
+    v_ref := 'DEMO-DEPOSITO-' || to_char(v_month, 'YYYY-MM');
+    if v_date <= v_to and not exists (select 1 from public.finance_journals where reference = v_ref) then
+      select round(coalesce(sum(total), 0) * 0.95, 2) into v_amount from public.orders
+       where (created_at at time zone 'America/Lima')::date between v_month and v_date;
+      if v_amount > 0 then
+        perform public.finance_write_entry(null, v_date, 'Depósito de ventas en efectivo al banco · ' || to_char(v_month, 'MM/YYYY') || ' (demostración)', v_ref,
+          jsonb_build_array(jsonb_build_object('account_code','1100','debit',v_amount,'credit',0),
+                            jsonb_build_object('account_code','1000','debit',0,'credit',v_amount)),
+          md5('servicom-demo-' || v_ref)::uuid, null);
+        v_written := v_written + 1;
+      end if;
+    end if;
+    v_month := (v_month + interval '1 month')::date;
+  end loop;
+
+  raise notice 'Demostración: % asientos de costo, gastos y bancos.', v_written;
+end;
+$demo2$;
+
 commit;
 
 -- Resumen
@@ -245,4 +342,5 @@ select
   (select sum(total) from public.orders where id like 'DEMO-VENTA-%') as importe_ventas,
   (select count(*) from public.finance_journals where reference like 'DEMO-COMPRA-%') as compras_demo,
   (select sum(l.debit) from public.finance_journals j join public.finance_lines l on l.journal_id = j.id
-     where j.reference like 'DEMO-COMPRA-%') as importe_compras;
+     where j.reference like 'DEMO-COMPRA-%') as importe_compras,
+  (select count(*) from public.finance_journals where reference ~ '^DEMO-(COSTO|GASTO|DEPOSITO|CAPITAL)') as asientos_costo_gasto_banco;
