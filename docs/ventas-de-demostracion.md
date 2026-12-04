@@ -22,6 +22,7 @@ Puedes ejecutar el archivo otra vez: los pedidos existentes conservan sus fechas
 
 - **Ventas** `DEMO-VENTA-0121` en adelante, del 4/12/2025 al 4/12/2026, con temporadas de Perú (campaña escolar, gratificaciones, Cyber, Navidad), más ventas los sábados y crecimiento durante el año. Rellena los días que el primer lote dejó vacíos, con envío por distrito o recojo en sucursal.
 - **Compras** `DEMO-COMPRA-0001` en adelante: reposición quincenal a tres proveedores ficticios por cerca del 70 % de lo vendido de sus categorías, pagada desde Bancos a Inventario al costo. Aparecen en Contabilidad y en "Compras" del dashboard.
+- **Contabilidad completa**: capital inicial de S/ 80,000 en Bancos, costo de ventas mensual (68 % de lo vendido, de Inventario a Costo de ventas), alquiler, luz/agua/internet y sueldos por sucursal pagados desde Bancos, y depósitos mensuales de Caja a Bancos. Así "Costos y gastos" y el resultado del período tienen valores realistas.
 
 Ejecútalo después de `ventas_demo.sql`. Se puede repetir sin duplicar nada. No cambia el stock ni usa productos de menos de S/ 10.
 
