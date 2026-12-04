@@ -84,7 +84,7 @@
     if(busy)return;
     text=String(text).trim().slice(0,1000);if(!text)return;
     message("customer",text);
-    const result=supportAnswer(text,{products:getDB().products,orders:getDB().orders,freeShippingThreshold:FREE_SHIPPING_THRESHOLD});
+    const result=supportAnswer(text,{products:getDB().products,orders:getDB().orders,freeShippingThreshold:freeShippingThreshold()});
     if(result.topic!=="human"&&result.topic!=="greeting"&&result.topic!=="thanks")lastQuestion=text;
     message("bot",result.text,result.actions);feedback("");
   }

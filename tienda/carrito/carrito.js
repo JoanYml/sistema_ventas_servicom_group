@@ -1,4 +1,3 @@
-const FREE_SHIPPING_THRESHOLD=150;
 function saveCart(){
   syncCartWithCatalog();
   localStorage.setItem("servicom_cart",JSON.stringify(cart));
@@ -43,13 +42,13 @@ function renderShippingProgress(total){
   if(!box)return;
   if(!cart.length){box.classList.add("hidden");return}
   box.classList.remove("hidden");
-  if(total>=FREE_SHIPPING_THRESHOLD){
+  if(total>=freeShippingThreshold()){
     box.classList.add("done");
-    box.innerHTML=`<p class="shipping-msg">🚚 ¡Tu pedido califica para envío prioritario gratis!</p><div class="shipping-bar"><div class="shipping-fill" style="width:100%"></div></div>`;
+    box.innerHTML=`<p class="shipping-msg">🚚 ¡Tu pedido tiene envío gratis!</p><div class="shipping-bar"><div class="shipping-fill" style="width:100%"></div></div>`;
   }else{
     box.classList.remove("done");
-    const pct=Math.max(4,Math.min(100,Math.round((total/FREE_SHIPPING_THRESHOLD)*100)));
-    box.innerHTML=`<p class="shipping-msg">🚚 Agrega ${money(FREE_SHIPPING_THRESHOLD-total)} más para envío prioritario gratis</p><div class="shipping-bar"><div class="shipping-fill" style="width:${pct}%"></div></div>`;
+    const pct=Math.max(4,Math.min(100,Math.round((total/freeShippingThreshold())*100)));
+    box.innerHTML=`<p class="shipping-msg">🚚 Agrega ${money(freeShippingThreshold()-total)} más para tener envío gratis</p><div class="shipping-bar"><div class="shipping-fill" style="width:${pct}%"></div></div>`;
   }
 }
 async function renderCart(){

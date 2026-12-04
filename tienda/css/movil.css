@@ -1,0 +1,233 @@
+/* ============================================================
+   Tienda: ajustes para celulares y tablets
+   Se carga después de las demás hojas. Solo cambia pantallas
+   chicas: el diseño de escritorio queda igual.
+   Criterios: botones de al menos 40-44 px para el dedo, textos
+   de 11 px como mínimo y campos de 16 px para que iPhone no
+   haga zoom al escribir.
+   ============================================================ */
+
+/* ---------- Tablets y celulares grandes (hasta 950 px) ---------- */
+@media (max-width:950px){
+  /* Los campos de búsqueda y filtros no deben hacer zoom en iOS */
+  .store-header-search input,
+  .storefront .search-wrap input,
+  .storefront .filters select,
+  .form-grid input,.form-grid select,.form-grid textarea,
+  .support-composer input,.support-handoff input,.support-handoff textarea{font-size:16px}
+
+  /* Botones de cuadrícula/lista más fáciles de tocar */
+  .store-view-toggle button{min-width:40px;min-height:40px}
+}
+
+/* ---------- Pantallas táctiles de cualquier tamaño (celulares y tablets) ---------- */
+@media (max-width:600px),(pointer:coarse){
+  .store-announcement button{min-height:32px}
+  .store-topbar .icon-btn{min-height:44px}
+  .store-topbar .theme-switch{min-height:44px;min-width:44px}
+  .showcase-top button{width:40px;height:40px}
+  .store-text-link{min-height:40px;display:inline-flex;align-items:center}
+  .store-stock-filter{min-height:40px;display:inline-flex;align-items:center;gap:8px}
+  .store-stock-filter input{width:20px;height:20px}
+  .store-product-details{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+  .store-departments a,.store-departments button{min-height:44px;display:inline-flex;align-items:center}
+  .store-faq summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .store-footer nav a,.store-footer nav button,.store-footer-locations button{min-height:40px;display:inline-flex;align-items:center}
+  .store-footer-bottom a,.store-footer-bottom button{min-height:36px;display:inline-flex;align-items:center}
+  .qty button{width:40px;height:40px;font-size:18px}
+  .remove-cart-btn{width:40px;height:40px;font-size:16px}
+  .clear-cart-btn{min-height:40px;padding:0 14px}
+  .drawer-head .close-btn,.storefront .modal-close{width:44px;height:44px}
+  #detailAskTeam{min-height:44px}
+  .storefront .quantity-box button{min-width:44px;min-height:44px}
+  .storefront .quantity-box input,#productQty{font-size:16px}
+  .carousel-arrow{width:44px;height:44px}
+  .toast-action{min-height:40px;padding:0 14px}
+  .support-header>button{width:44px;height:44px}
+  .support-mode-bar button,.support-text-btn{min-height:36px;padding:4px 8px}
+  .support-message-actions button{min-height:40px;padding:8px 12px}
+  .support-suggestions button{min-height:38px;padding:6px 14px}
+  .support-composer>button{width:48px;height:48px}
+  .storefront .fav-btn{width:38px;height:38px}
+}
+
+/* ---------- Celulares (hasta 600 px) ---------- */
+@media (max-width:600px){
+  /* Barra superior de anuncios */
+  .store-announcement{font-size:11px}
+  .store-announcement button{min-height:32px;padding:0 4px;font-size:11px}
+
+  /* Cabecera: iconos de 44 px en lugar de 27 px */
+  .store-topbar{gap:12px}
+  .store-topbar nav{gap:0}
+  .store-topbar .icon-btn{min-width:44px;min-height:44px;padding:10px;display:inline-flex;align-items:center;justify-content:center}
+  .store-topbar .icon-btn svg{width:22px;height:22px}
+  .store-topbar .icon-btn b{right:3px;top:3px;font-size:10px;min-width:17px;min-height:17px}
+  .store-topbar .theme-switch{width:44px;height:44px;transform:none}
+  .store-topbar .theme-track{width:40px;height:24px;padding:2px}
+  .store-topbar .theme-thumb{width:18px;height:18px}
+  .store-topbar .theme-icon{font-size:11px}
+  .dark-mode .store-topbar .theme-thumb{transform:translateX(16px)}
+  .store-topbar .fav-nav-btn{display:none}
+  .store-topbar .brand small{font-size:11px}
+
+  /* Menú de categorías: se desliza de lado sin barra visible */
+  .store-departments>div{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .store-departments>div::-webkit-scrollbar{display:none}
+  .store-departments a,.store-departments button{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+
+  /* Portada */
+  .storefront .store-hero .primary-btn,.storefront .store-hero .secondary-btn{font-size:13px;min-height:44px;padding:11px 16px}
+  .storefront .store-hero .store-hero-note{font-size:11px}
+  .showcase-top>span{font-size:12px}
+  .showcase-top button{width:40px;height:40px}
+  .showcase-product-info>div>span{font-size:11px}
+  .showcase-bottom{font-size:11px}
+  .showcase-product-info>button,.showcase-product-info>a{width:44px;height:44px}
+  .showcase-art .store-art-wrap>small{font-size:11px}
+  .store-benefits b{font-size:13px}
+  .store-benefits div>span{font-size:12px}
+
+  /* Enlaces de texto ("Ver todo", "Ir al catálogo"...) con área táctil */
+  .store-text-link{font-size:13px;min-height:40px;display:inline-flex;align-items:center}
+
+  /* Categorías */
+  .store-category-card b{font-size:13px}
+  .store-category-card small{font-size:11px}
+
+  /* Filtros del catálogo */
+  .storefront .filters select{min-height:44px}
+  .storefront .fav-filter-btn{height:auto;min-height:40px;padding:8px 12px;font-size:13px}
+  .store-stock-filter{font-size:13px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+  .store-stock-filter input{width:20px;height:20px}
+  .store-active-filters button{font-size:12px;min-height:34px}
+  .store-results>p{font-size:13px}
+
+  /* Tarjetas de producto: textos legibles y botones tocables */
+  .store-art-wrap>small{font-size:11px}
+  .storefront .tag{font-size:10.5px}
+  .storefront .product-body h3{font-size:14px}
+  .store-price-label{font-size:11px}
+  .storefront .product-body .stock{font-size:11.5px}
+  .storefront .quick-add-btn{font-size:13px;min-height:44px}
+  .store-product-details{font-size:12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+  .storefront .fav-btn{width:38px;height:38px;top:6px;right:6px;font-size:18px}
+  .storefront .stock-flag{font-size:10px;padding:4px 7px}
+  .storefront .store-list-view .product-image .store-art-wrap>small{font-size:10px}
+
+  /* Vistos recientemente */
+  .recent-body b,.recent-body span{font-size:12.5px}
+
+  /* Cómo comprar y preguntas frecuentes */
+  .store-steps article>span{width:32px;height:32px;font-size:14px}
+  .store-faq summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+  /* Pie de página */
+  .store-footer nav a,.store-footer nav button,.store-footer-locations p,.store-footer-locations button{font-size:13px}
+  .store-footer nav a,.store-footer nav button,.store-footer-locations button{min-height:40px;display:inline-flex;align-items:center}
+  .store-footer-bottom{font-size:11.5px}
+  .store-footer-bottom a,.store-footer-bottom button{min-height:36px;display:inline-flex;align-items:center}
+
+  /* Carrito: ocupa toda la pantalla y respeta la barra inferior del iPhone */
+  .drawer{width:100%;height:100vh;height:100dvh}
+  .drawer-footer{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .qty button{width:40px;height:40px;font-size:18px}
+  .qty input,.qty span{min-width:36px;text-align:center}
+  .remove-cart-btn{width:40px;height:40px;font-size:16px}
+  .clear-cart-btn{min-height:40px;padding:0 14px}
+  .drawer-head .close-btn{width:44px;height:44px}
+
+  /* Ventanas (detalle, pedidos y compra): se abren como hoja desde abajo */
+  .storefront #productModal,
+  .storefront #ordersModal,
+  .storefront #checkoutModal{padding:0;place-items:end center}
+  .storefront #productModal .modal-card,
+  .storefront #ordersModal .modal-card,
+  .storefront #checkoutModal .modal-card{
+    width:100%;max-width:none;max-height:92vh;max-height:92dvh;
+    border-radius:20px 20px 0 0;border-bottom:0;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+    animation:sheetIn .22s ease
+  }
+  .storefront .modal-close{width:44px;height:44px}
+  .storefront .product-modal .modal-close{right:10px;top:10px}
+  .detail-heading{font-size:12px}
+  #detailAskTeam{min-height:44px}
+  .storefront .quantity-box button{min-width:44px;min-height:44px}
+  .detail-thumbnail{width:60px;height:66px}
+  .carousel-arrow{width:44px;height:44px}
+
+  /* Aviso "Producto agregado": arriba, para no tapar el botón de pagar */
+  .toast{
+    top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;
+    width:calc(100% - 24px);max-width:440px;justify-content:space-between;
+    transform:translateX(-50%) translateY(-24px)
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  /* Con el carrito abierto, el aviso baja para no tapar el botón de cerrar */
+  body:has(.drawer.open) .toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(24px)}
+  body:has(.drawer.open) .toast.show{transform:translateX(-50%) translateY(0)}
+  /* Con una ventana abierta (compra, pedidos, detalle) el aviso vuelve arriba */
+  body:has(.modal:not(.hidden)) .toast{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%) translateY(-24px)}
+  body:has(.modal:not(.hidden)) .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast-action{min-height:40px;padding:0 14px}
+
+  /* Chat de atención: pantalla completa en el celular */
+  .support-widget{right:12px}
+  .support-toggle{width:52px;height:52px;min-height:52px}
+  .support-panel{
+    position:fixed;left:0;right:0;top:0;bottom:auto;width:100%;
+    height:var(--support-viewport-height,100dvh);max-height:none;border-radius:0;border:0
+  }
+  .support-header{padding:14px 14px 14px 16px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  .support-header p{font-size:12px}
+  .support-header>button{width:44px;height:44px}
+  .support-mode-bar{font-size:12px}
+  .support-mode-bar button,.support-text-btn{font-size:12px;min-height:36px;padding:4px 8px}
+  .support-message{font-size:14px;line-height:1.6}
+  .support-message>small{font-size:11px}
+  .support-message-actions button{font-size:13px;min-height:40px;padding:8px 12px}
+  .support-suggestions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .support-suggestions::-webkit-scrollbar{display:none}
+  .support-suggestions button{flex:none;font-size:13px;min-height:38px;padding:6px 14px}
+  .support-feedback{font-size:12px}
+  .support-composer>button{width:48px;height:48px}
+  .support-footer{font-size:11px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .support-handoff label{font-size:13px}
+  .support-handoff>p{font-size:12px}
+  .support-handoff .primary-btn{font-size:14px;min-height:46px}
+  /* Con el chat abierto se oculta el botón flotante (se cierra con la X) */
+  .support-widget:has(.support-panel:not([hidden])) .support-toggle{display:none}
+  /* Con el chat abierto no se mueve la página de fondo */
+  html:has(.support-panel:not([hidden])){overflow:hidden}
+}
+
+/* ---------- Celulares muy angostos (hasta 360 px) ---------- */
+@media (max-width:360px){
+  .store-topbar{padding-left:12px;padding-right:12px;gap:8px}
+  .store-topbar .brand small{display:none}
+  .store-topbar .icon-btn{min-width:40px;min-height:40px;padding:8px}
+  .store-topbar .theme-switch{width:42px}
+  .storefront .product-grid{gap:8px}
+  .storefront .product-body h3{font-size:13px}
+  .storefront .quick-add-btn{font-size:12px;gap:3px}
+  .storefront .stock-flag{font-size:9.5px}
+}
+
+/* ---------- Celular en horizontal: menos alto disponible ---------- */
+@media (max-height:500px) and (orientation:landscape){
+  .storefront #productModal .modal-card,
+  .storefront #ordersModal .modal-card,
+  .storefront #checkoutModal .modal-card{max-height:100dvh;border-radius:0}
+  .support-panel{height:100dvh}
+}
+
+@keyframes sheetIn{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .storefront .modal-card{animation:none!important}
+}
+
+/* Filtros apilados en pantallas muy angostas para que no se corten los textos */
+@media (max-width:360px){
+  .storefront .filters{grid-template-columns:minmax(0,1fr)}
+}

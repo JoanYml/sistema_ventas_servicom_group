@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Información legal · Servicom Group</title>
+<meta name="description" content="Términos y condiciones, política de privacidad, cambios y garantías y Libro de Reclamaciones de Servicom Group.">
+<link rel="icon" type="image/png" href="../compartido/imagenes/logo-servicom.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../compartido/css/base.css">
+<link rel="stylesheet" href="../compartido/css/marca.css">
+<link rel="stylesheet" href="css/legal.css">
+<!--
+  BORRADOR DE TEXTOS LEGALES
+  Son una base general para una tienda en línea en Perú. Revísalos con un
+  abogado antes de publicarlos. Los datos entre [corchetes] se completan en
+  compartido/js/empresa.js; los montos de envío salen de la base de datos.
+-->
+</head>
+<body class="legal-page">
+<header class="legal-top">
+  <a class="brand" href="./"><img class="brand-mark" src="../compartido/imagenes/logo-servicom.png" alt="" width="36" height="36"><span>Servicom Group</span></a>
+  <a class="secondary-btn" href="./">Volver a la tienda</a>
+</header>
+
+<div class="legal-layout">
+  <nav class="legal-nav" aria-label="Secciones">
+    <a href="#terminos">Términos y condiciones</a>
+    <a href="#privacidad">Política de privacidad</a>
+    <a href="#cambios">Cambios, garantías y devoluciones</a>
+    <a href="#reclamaciones">Libro de Reclamaciones</a>
+  </nav>
+
+  <main class="legal-main">
+    <div class="legal-pending" id="legalPending" hidden>Esta página tiene datos de la empresa por completar.</div>
+    <h1>Información legal</h1>
+    <p class="legal-updated">Última actualización: <span data-empresa="actualizacionLegal"></span></p>
+
+    <section id="terminos">
+      <h2>Términos y condiciones</h2>
+      <h3>Quiénes somos</h3>
+      <p>Esta tienda en línea es operada por <span data-empresa="razonSocial"></span>, con RUC <span data-empresa="ruc"></span> y domicilio en <span data-empresa="domicilioFiscal"></span>, bajo el nombre comercial <span data-empresa="nombreComercial"></span>. Puedes escribirnos a <span data-empresa="correo"></span> o llamarnos al <span data-empresa="telefono"></span>, en el horario <span data-empresa="horario"></span>.</p>
+      <h3>Aceptación</h3>
+      <p>Al registrar un pedido aceptas estos términos y la política de privacidad. Te pedimos marcarlo de forma expresa antes de pagar.</p>
+      <h3>Precios y disponibilidad</h3>
+      <p>Los precios están en soles e incluyen IGV. El stock que ves es referencial: se confirma en el momento en que se registra tu pedido. Si un producto se agota mientras compras, te avisamos antes de cobrar.</p>
+      <h3>Pedidos y pago</h3>
+      <p>Tu pedido queda registrado cuando el pago se aprueba y recibes un número de pedido. Con ese número y tu DNI puedes consultar su estado desde cualquier dispositivo en "Mis pedidos".</p>
+      <h3>Envío y recojo</h3>
+      <p>El envío a domicilio tiene una tarifa según el distrito, que ves antes de pagar, y es gratis desde el monto indicado en la tienda. El plazo de entrega es de <span data-empresa="plazoEntrega"></span> desde la confirmación del pedido. También puedes recoger tu pedido sin costo en nuestras sucursales; para hacerlo, presenta tu DNI y tu número de pedido.</p>
+      <h3>Comprobantes de pago</h3>
+      <p>Al comprar eliges boleta o factura. Para la factura necesitamos el RUC y la razón social de la empresa. Revisa estos datos antes de pagar: el comprobante se emite con la información que registres.</p>
+      <h3>Reclamos</h3>
+      <p>Si no estás conforme con un producto o con nuestra atención, puedes registrar un reclamo o una queja en nuestro <a href="#reclamaciones">Libro de Reclamaciones</a>. Responderemos dentro del plazo que establece la normativa vigente.</p>
+      <h3>Ley aplicable</h3>
+      <p>Estos términos se rigen por las leyes del Perú, incluido el Código de Protección y Defensa del Consumidor (Ley 29571).</p>
+    </section>
+
+    <section id="privacidad">
+      <h2>Política de privacidad</h2>
+      <p>Tratamos tus datos personales de acuerdo con la Ley 29733, Ley de Protección de Datos Personales, y su reglamento.</p>
+      <h3>Responsable</h3>
+      <p><span data-empresa="razonSocial"></span>, RUC <span data-empresa="ruc"></span>, con domicilio en <span data-empresa="domicilioFiscal"></span>. Banco de datos de clientes inscrito con el código <span data-empresa="registroBancoDatos"></span>.</p>
+      <h3>Qué datos usamos</h3>
+      <p>Nombre, DNI, teléfono, correo, dirección y referencia de entrega y, si pides factura, el RUC y la razón social. En tu propio navegador guardamos el carrito, tus favoritos y los números de tus pedidos para que no los pierdas al volver.</p>
+      <h3>Para qué los usamos</h3>
+      <ul>
+        <li>Registrar y entregar tu pedido, y avisarte sobre su estado.</li>
+        <li>Emitir tu boleta o factura y cumplir obligaciones tributarias y contables.</li>
+        <li>Atender tus consultas, cambios, garantías y reclamos.</li>
+      </ul>
+      <p>No usamos tus datos para publicidad ni los vendemos.</p>
+      <h3>Con quién los compartimos</h3>
+      <p>Solo con quienes necesitamos para atender tu compra: la empresa de transporte que lleva tu pedido, la SUNAT para los comprobantes y nuestros proveedores de tecnología (alojamiento de la tienda y base de datos), que pueden guardar la información en servidores fuera del Perú con medidas de seguridad adecuadas.</p>
+      <h3>Cuánto tiempo los guardamos</h3>
+      <p>Mientras sea necesario para atender tu pedido y durante el plazo que exigen las normas tributarias y contables.</p>
+      <h3>Tus derechos</h3>
+      <p>Puedes pedir acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso escribiendo a <span data-empresa="correo"></span> con tu nombre y DNI. Si no recibes respuesta, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+    </section>
+
+    <section id="cambios">
+      <h2>Cambios, garantías y devoluciones</h2>
+      <h3>Cambios</h3>
+      <p>Puedes pedir el cambio de un producto dentro de los <span data-empresa="diasCambio"></span> días siguientes a recibirlo, siempre que esté sin uso, con su empaque original, accesorios, manuales y el comprobante de compra.</p>
+      <h3>Garantía</h3>
+      <p>Los productos tienen <span data-empresa="mesesGarantia"></span> meses de garantía o la que indique el fabricante, si es mayor. La garantía cubre fallas de fabricación. No cubre daños por golpes, humedad, variaciones de voltaje, mal uso o reparaciones hechas por terceros.</p>
+      <h3>Cómo solicitarlo</h3>
+      <p>Escríbenos por el chat de la tienda, al <span data-empresa="telefono"></span> o a <span data-empresa="correo"></span> con tu número de pedido y una descripción del problema. Te indicaremos si debes llevar el producto a una sucursal o si lo recogemos.</p>
+      <h3>Devolución del dinero</h3>
+      <p>Si el producto tiene una falla que no se puede reparar ni reemplazar, o si no pudimos entregar tu pedido, te devolvemos el importe por el mismo medio de pago.</p>
+      <h3>Excepciones</h3>
+      <p>No se aceptan cambios de licencias de software activadas ni de consumibles abiertos, como tintas y tóners, salvo que tengan una falla de fábrica.</p>
+      <p>Esta política no limita tus derechos como consumidor según el Código de Protección y Defensa del Consumidor.</p>
+    </section>
+
+    <section id="reclamaciones">
+      <h2>Libro de Reclamaciones</h2>
+      <p>Conforme al Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones virtual.</p>
+      <ul>
+        <li><b>Reclamo:</b> disconformidad con los productos o servicios que compraste.</li>
+        <li><b>Queja:</b> disconformidad que no tiene que ver con el producto, como un malestar con la atención recibida.</li>
+      </ul>
+      <p>Al registrarlo recibirás una copia con su número. Te responderemos dentro del plazo que establece la normativa vigente.</p>
+      <a class="primary-btn legal-libro" id="libroBtn" href="#" target="_blank" rel="noopener">Abrir el Libro de Reclamaciones</a>
+      <p class="legal-note" id="libroPending" hidden>El enlace al Libro de Reclamaciones se habilitará pronto. Mientras tanto, escríbenos a <span data-empresa="correo"></span>.</p>
+    </section>
+  </main>
+</div>
+
+<script src="../compartido/js/tema.js"></script>
+<script src="../compartido/js/empresa.js"></script>
+<script>
+// Completa los datos de la empresa y avisa si falta alguno
+(function(){
+  let pending=false;
+  document.querySelectorAll("[data-empresa]").forEach(el=>{
+    const value=EMPRESA[el.dataset.empresa];
+    if(empresaPendiente(value)){pending=true;el.classList.add("legal-missing")}
+    el.textContent=value||"";
+  });
+  document.getElementById("legalPending").hidden=!pending;
+  const libro=document.getElementById("libroBtn");
+  if(empresaPendiente(EMPRESA.libroReclamaciones)){libro.hidden=true;document.getElementById("libroPending").hidden=false}
+  else libro.href=EMPRESA.libroReclamaciones;
+})();
+</script>
+</body>
+</html>

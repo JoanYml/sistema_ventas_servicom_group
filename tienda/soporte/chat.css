@@ -44,7 +44,7 @@
 .support-widget button:disabled{opacity:.5;cursor:not-allowed}
 .support-widget .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .dark-mode .support-widget{--support-accent:#a9baff}
-.dark-mode .support-message-customer{background:#1c2b52;border-color:#2c4072;color:#e3eaff}
+.dark-mode .support-message-customer{background:var(--brand-soft);border-color:#2c4072;color:#e3eaff}
 .dark-mode .support-message-customer>small{color:#b8c8f9}
 @media(max-width:600px){
  .support-widget{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--support-keyboard-offset,0px))}
