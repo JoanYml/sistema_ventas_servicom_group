@@ -3,9 +3,11 @@
     "api/staff-users.js": {
       "maxDuration": 60
     },
-    "api/asistente.mjs": {
-      "maxDuration": 30,
-      "includeFiles": "compartido/js/{empresa,supabase-config}.js"
+    "api/pago.js": {
+      "maxDuration": 30
+    },
+    "api/pago-webhook.js": {
+      "maxDuration": 30
     }
   }
 }

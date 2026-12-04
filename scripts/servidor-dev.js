@@ -50,10 +50,9 @@ function handle(req, res) {
     });
     return;
   }
-  if (pathname === "/api/asistente") {
-    // En local necesita AI_GATEWAY_API_KEY (o vercel env pull); si no, la tienda usa las respuestas automáticas
-    import("../api/asistente.mjs").then(m => m.default(req, res)).catch(() => {
-      if (!res.headersSent) send(res, 503, "Asistente no disponible");
+  if (pathname === "/api/pago" || pathname === "/api/pago-webhook") {
+    require(`../api${pathname.slice(4)}.js`)(req, res).catch(() => {
+      if (!res.headersSent) send(res, 500, "No se pudo completar la operación");
     });
     return;
   }

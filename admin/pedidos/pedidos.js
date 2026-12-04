@@ -38,6 +38,13 @@ function updateOrdersBadge(){const pending=summarizeAdminOrders(getDB().orders).
 function resetOrderFilters(){
   $("#orderSearch").value="";$("#orderStatusFilter").value="all";$("#orderDateFrom").value="";$("#orderDateTo").value="";$("#orderSort").value="newest";ordersPage=1;renderOrdersTable();
 }
+// Cómo se pagó el pedido (supabase/pagos.sql guarda customer.payment)
+const ORDER_PAY_METHODS={yape:"Yape",visa:"Visa",debvisa:"Visa Débito",master:"Mastercard",debmaster:"Mastercard Débito",amex:"American Express",diners:"Diners Club",account_money:"Saldo de Mercado Pago",credit_card:"Tarjeta de crédito",debit_card:"Tarjeta de débito"};
+function orderPaymentNote(p){
+  if(!p)return `<p class="order-demo-note">Pedido anterior a los pagos con Mercado Pago (pago simulado).</p>`;
+  const method=ORDER_PAY_METHODS[p.method]||ORDER_PAY_METHODS[p.type]||"Mercado Pago";
+  return `<p class="order-demo-note">Pagado con Mercado Pago · ${escapeHTML(method)}${p.id?` · Operación ${escapeHTML(p.id)}`:""}${p.approved_at?` · ${escapeHTML(ordersDate(p.approved_at))}`:""}. Esta constancia no sustituye una boleta o factura.</p>${p.stock_alert?`<p class="order-demo-note order-stock-alert"><b>Revisar stock:</b> el pago se aprobó después de que venciera la reserva y no alcanzaba el stock. Coordina con el cliente o devuelve el pago desde Mercado Pago.</p>`:""}`;
+}
 function renderOrderDetail(){
   const order=getDB().orders.find(o=>o.id===openOrderId);
   if(!order){closeOrderDetail();toast("El pedido ya no está disponible");return}
@@ -50,7 +57,7 @@ function renderOrderDetail(){
       :`<p class="order-address">${c.district?`<b>${escapeHTML(c.district)}</b><br>`:""}${escapeHTML(c.address||"No indicada")}</p>${c.reference?`<p class="orders-caption">Referencia: ${escapeHTML(c.reference)}</p>`:""}<p class="orders-caption">Revisa los datos de contacto antes de coordinar la entrega.</p>`}
       <h3>Comprobante</h3><p class="order-address">${c.receipt?.type==="factura"?`Factura<br>RUC ${escapeHTML(c.receipt.ruc||"")} · ${escapeHTML(c.receipt.business_name||"")}`:"Boleta"}</p></section></div>
     <section class="order-items"><h3>Productos del pedido</h3><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio unit.</th><th>Subtotal</th></tr></thead><tbody>${(order.items||[]).map(item=>`<tr><td>${escapeHTML(item.name)}</td><td>${dashboardNumber(item.qty)}</td><td>${money(item.price)}</td><td>${money(dashboardNumber(item.price)*dashboardNumber(item.qty))}</td></tr>`).join("")}</tbody></table></div>${c.delivery?`<div class="order-total order-subtotal"><span>Subtotal</span><span>${money(c.subtotal??(order.total-Number(c.delivery.cost||0)))}</span></div><div class="order-total order-subtotal"><span>${c.delivery.method==="recojo"?"Recojo en sucursal":"Envío"}</span><span>${Number(c.delivery.cost)>0?money(c.delivery.cost):"Gratis"}</span></div>`:""}<div class="order-total"><span>Total del pedido</span><strong>${money(order.total)}</strong></div></section>
-    <p class="order-demo-note">Pago simulado. Esta constancia no acredita un cobro real ni sustituye una boleta o factura.</p>`;
+    ${orderPaymentNote(c.payment)}`;
   $("#orderStatusEdit").innerHTML=ORDER_STATUSES.map(s=>`<option value="${s}">${s}</option>`).join("");
   $("#orderStatusEdit").value=order.status;
   $("#orderStatusFeedback").textContent="Elige un estado y guarda para actualizar el seguimiento.";

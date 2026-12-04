@@ -76,6 +76,6 @@ Las operaciones se validan en PostgreSQL: permisos del apartado, importes finito
 
 ### Alcance
 
-Es contabilidad de gestión. Con `ventas_contabilidad.sql`, **todos los pedidos generan ingresos automáticos en Ingreso general, sin sucursal**, y las compras se registran manualmente. Los pagos actuales de la tienda siguen siendo simulados; estos asientos no acreditan cobros bancarios reales. El inventario del catálogo está valorado a precio de venta para el dashboard; la contabilidad sólo incorpora inventario y costos que registres a su costo real.
+Es contabilidad de gestión. Con `ventas_contabilidad.sql`, **todos los pedidos generan ingresos automáticos en Ingreso general, sin sucursal**, y las compras se registran manualmente. Desde `pagos.sql`, los pedidos de la tienda se crean solo cuando Mercado Pago aprueba el pago; los pedidos anteriores fueron de prueba. El inventario del catálogo está valorado a precio de venta para el dashboard; la contabilidad sólo incorpora inventario y costos que registres a su costo real.
 
 No emite boletas/facturas SUNAT, no realiza conciliación bancaria automática y no calcula impuestos o planillas. Los documentos usan su importe total; para separar IGV u otros conceptos, utiliza asientos manuales con los importes contables correspondientes, sin duplicar operaciones. El cierre mensual bloquea el período; no genera automáticamente asientos de cierre anual o distribución del resultado.

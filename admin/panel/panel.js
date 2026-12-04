@@ -78,7 +78,7 @@ function initDashboardRange(){
 
 // ---------- Secciones ----------
 function renderDashboardCaption(m){
-  $("#dashboardCaption").textContent=`${dashboardLongRange(m.from,m.to)} · ${m.days} ${m.days===1?"día":"días"} · se compara con ${dashboardLongRange(m.prevFrom,m.prevTo)}. Ventas en soles, hora de Perú. Los pagos de esta tienda son simulados.`;
+  $("#dashboardCaption").textContent=`${dashboardLongRange(m.from,m.to)} · ${m.days} ${m.days===1?"día":"días"} · se compara con ${dashboardLongRange(m.prevFrom,m.prevTo)}. Ventas en soles, hora de Perú. Solo cuenta pedidos pagados.`;
 }
 function renderStats(m){
   const k=m.kpi;
