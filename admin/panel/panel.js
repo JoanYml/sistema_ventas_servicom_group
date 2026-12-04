@@ -72,7 +72,7 @@ function renderCategorySummary(m){
   $("#categorySummary").innerHTML=m.categories.length?m.categories.map(r=>`<div class="inventory-bar-row"><div><b>${escapeHTML(r.name)}</b><span>${r.stock} uds. <small>· ${r.count} prod.</small></span></div><div class="bar-track"><div class="bar-fill" style="width:${r.stock/max*100}%"></div></div></div>`).join(""):dashboardEmpty("Sin inventario registrado","Añade tu primer producto para comenzar.");
 }
 function renderDashboard(){const m=currentDashboard();renderStats(m);renderDashboardAlerts(m);renderSalesChart(m);renderOrderStatusChart(m);renderRecentOrders(m);renderTopProducts(m);renderLowStock(m);renderCategorySummary(m);renderDashboardSync()}
-function render(){if(staffCan('dashboard'))renderDashboard();if(staffCan('productos'))renderProductsTable();if(staffCan('pedidos')){renderOrdersTable();updateOrdersBadge()}else $('#ordersBadge').textContent=''}
+function render(){if(staffCan('dashboard'))renderDashboard();if(staffCan('productos'))renderProductsTable();if(staffCan('pedidos')){renderOrdersTable();updateOrdersBadge();renderDeliverySettings()}else $('#ordersBadge').textContent=''}
 function openDashboardLowStock(){
   if(!staffCan('productos'))return;
   clearProductFilters();$("#filterStock").value="low";renderProductsTable();location.hash="productos";showView("productos");

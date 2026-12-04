@@ -16,7 +16,7 @@ if($("#onlyFavBtn"))$("#onlyFavBtn").onclick=()=>{setOnlyFavorites(!onlyFavorite
 async function initStore(){
   initDB("tienda");
   try{await refreshDB();storeCatalogState="ready"}catch(err){storeCatalogState="error";console.error(err)}
-  loadCategories();updateFavCount();updateSearchClearVisibility();
+  loadCategories();updateFavCount();updateSearchClearVisibility();applyShippingTexts();renderStoreFooterInfo();
   await renderProducts();await renderCart();await renderRecent();updateCount();
 }
 async function pollStore(){
@@ -24,7 +24,7 @@ async function pollStore(){
     const previousState=storeCatalogState;
     const changed=await refreshDB();
     storeCatalogState="ready";
-    if(changed||previousState!=="ready"){loadCategories();renderProducts();renderRecent()}
+    if(changed||previousState!=="ready"){loadCategories();renderProducts();renderRecent();applyShippingTexts();renderStoreFooterInfo()}
     syncCartWithCatalog();renderCart();updateCount();
   }catch(err){storeCatalogState="error";renderStoreCatalogStatus();console.warn("No se pudo actualizar el catálogo:",err)}
 }

@@ -26,6 +26,7 @@ En el SQL Editor del proyecto, ejecuta completos los archivos en este orden:
 4. [roles.sql](supabase/roles.sql): permisos del equipo.
 5. [ventas_contabilidad.sql](supabase/ventas_contabilidad.sql): ingresos automáticos de pedidos y compras manuales.
 6. [usuarios_auditoria.sql](supabase/usuarios_auditoria.sql): administración de cuentas e historial de acciones.
+7. [envios_checkout.sql](supabase/envios_checkout.sql): tarifas de envío por distrito, recojo en sucursal, boleta o factura y búsqueda de pedidos por número y DNI. Reemplaza la función `create_order` de `schema.sql`, así que debe ejecutarse siempre después de él.
 
 Si reinstalas un módulo anterior, vuelve a ejecutar los posteriores en el mismo orden. Subir archivos a GitHub o desplegar en Vercel no ejecuta estos SQL.
 
@@ -36,6 +37,12 @@ select public.assign_staff_role('dueño@tuempresa.com', 'admin');
 ```
 
 Desactiva el registro público de nuevas cuentas en la configuración de Supabase Auth. Las cuentas del equipo se administran desde el panel.
+
+### Datos de la empresa y textos legales
+
+En [compartido/js/empresa.js](compartido/js/empresa.js) reemplaza los datos entre corchetes: razón social, RUC, domicilio fiscal, teléfono, WhatsApp, correo, horario, plazos de cambio y garantía, y el enlace del Libro de Reclamaciones que entrega Indecopi al registrarse en [Tu Libro de Reclamaciones](https://consumidor.indecopi.gob.pe/tulibro). Mientras falte alguno, [tienda/legal.html](tienda/legal.html) lo marca en amarillo. Los textos legales son un borrador general: revísalos con un abogado antes de vender.
+
+Las tarifas por distrito, las direcciones y horarios de las sucursales para recoger y el monto de envío gratis se editan en el panel, en **Pedidos → Envíos y recojo**.
 
 En [compartido/js/supabase-config.js](compartido/js/supabase-config.js), configura la URL del proyecto y su clave pública `publishable` o `anon`. La clave privada `service_role` se configura exclusivamente en el servidor.
 

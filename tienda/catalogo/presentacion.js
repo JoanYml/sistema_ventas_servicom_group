@@ -107,6 +107,29 @@ function initStorePresentation(){
   $("#catalogGridView").onclick=()=>setStoreCatalogView("grid");$("#catalogListView").onclick=()=>setStoreCatalogView("list");
   $("#storeHowCart").onclick=openCart;$("#storeHowOrders").onclick=openOrders;
   document.querySelectorAll("[data-open-support]").forEach(button=>button.onclick=()=>{const panel=$("#supportPanel");if(panel.hidden)$("#supportToggle").click();else $("#supportInput").focus()});
-  document.querySelectorAll("[data-shipping-threshold]").forEach(element=>element.textContent=money(FREE_SHIPPING_THRESHOLD));
+  applyShippingTexts();
   setStoreCatalogView(storeCatalogView);
+}
+
+// Textos que muestran el monto de envío gratis (se actualizan al cargar la configuración)
+function applyShippingTexts(){document.querySelectorAll("[data-shipping-threshold]").forEach(element=>element.textContent=money(freeShippingThreshold()))}
+
+// Pie de página: contacto, sucursales y datos de la empresa (compartido/js/empresa.js)
+function renderStoreFooterInfo(){
+  const E=EMPRESA,ok=v=>!empresaPendiente(v);
+  const contact=$("#footerContact");
+  if(contact){
+    const items=[];
+    if(ok(E.telefono))items.push(`<li><a href="tel:${escapeHTML(E.telefono.replace(/[^0-9+]/g,""))}">Teléfono: ${escapeHTML(E.telefono)}</a></li>`);
+    if(ok(E.whatsapp))items.push(`<li><a href="https://wa.me/${escapeHTML(E.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a></li>`);
+    if(ok(E.correo))items.push(`<li><a href="mailto:${escapeHTML(E.correo)}">${escapeHTML(E.correo)}</a></li>`);
+    if(ok(E.horario))items.push(`<li>${escapeHTML(E.horario)}</li>`);
+    contact.innerHTML=items.join("");
+    contact.hidden=!items.length;
+  }
+  document.querySelectorAll("[data-libro]").forEach(a=>{if(ok(E.libroReclamaciones))a.href=E.libroReclamaciones});
+  const branches=deliveryOptions("recojo");
+  if(branches.length&&$("#footerBranches"))$("#footerBranches").innerHTML=branches.map(b=>`<p><b>${escapeHTML(b.name)}</b>${b.detail?`<br><span>${escapeHTML(b.detail)}</span>`:""}</p>`).join("");
+  const company=$("#footerCompany");
+  if(company)company.textContent=[ok(E.razonSocial)?E.razonSocial:E.nombreComercial,ok(E.ruc)?`RUC ${E.ruc}`:""].filter(Boolean).join(" · ");
 }

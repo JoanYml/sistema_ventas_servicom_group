@@ -331,6 +331,17 @@ h2{font-weight:700}
 .store-footer a,.store-footer nav button,.store-footer-locations button{transition:color .15s}
 .store-footer a:hover,.store-footer nav button:hover,.store-footer-locations button:hover{color:#C8F06A}
 
+.store-footer{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.store-footer-contact{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:13px}
+.store-footer-contact a{color:#E9EBFF}
+.store-footer-locations p{color:#C3C7EE}
+.store-footer-locations p b{color:#fff;font-weight:600}
+.store-footer-locations p span{font-size:12.5px;color:#9EA3D6}
+.store-footer .libro-link{display:inline-flex!important;align-items:center;gap:8px;margin-top:4px;padding:8px 12px!important;border:1px solid rgba(200,240,106,.45)!important;border-radius:12px;color:#E9EBFF!important;font-weight:600}
+.store-footer .libro-link:hover{background:rgba(200,240,106,.1);text-decoration:none!important}
+.store-footer .libro-link svg{color:#C8F06A;flex:none}
+@media (max-width:950px){.store-footer{grid-template-columns:1fr 1fr}}
+
 /* Carrito */
 .drawer{border-radius:var(--r-xl) 0 0 var(--r-xl);box-shadow:-30px 0 80px rgba(13,14,36,.25)}
 .drawer-head h2{font-family:var(--font-display)}

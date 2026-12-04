@@ -167,6 +167,9 @@
   /* Con el carrito abierto, el aviso baja para no tapar el botón de cerrar */
   body:has(.drawer.open) .toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(24px)}
   body:has(.drawer.open) .toast.show{transform:translateX(-50%) translateY(0)}
+  /* Con una ventana abierta (compra, pedidos, detalle) el aviso vuelve arriba */
+  body:has(.modal:not(.hidden)) .toast{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%) translateY(-24px)}
+  body:has(.modal:not(.hidden)) .toast.show{transform:translateX(-50%) translateY(0)}
   .toast-action{min-height:40px;padding:0 14px}
 
   /* Chat de atención: pantalla completa en el celular */

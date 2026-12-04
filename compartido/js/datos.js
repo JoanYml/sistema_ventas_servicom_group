@@ -4,10 +4,11 @@ const sb=(window.supabase&&typeof SUPABASE_URL==="string"&&!SUPABASE_URL.include
   ?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
   :null;
 
-let DB={products:[],orders:[]};
+let DB={products:[],orders:[],delivery:null};
+const DEFAULT_FREE_SHIPPING=150;
 let dbScope="tienda";
 let adminDataRole=null,adminDashboardDays=30;
-function configureAdminData(role){adminDataRole=role;DB={products:[],orders:[]}}
+function configureAdminData(role){adminDataRole=role;DB={products:[],orders:[],delivery:null}}
 
 function getDB(){return DB}
 function requireClient(){
@@ -43,6 +44,36 @@ function rememberOrder(order){
   const list=getMyOrders().filter(x=>x.id!==order.id);
   list.unshift({id:order.id,token:order.token});
   localStorage.setItem(MY_ORDERS_KEY,JSON.stringify(list.slice(0,100)));
+}
+
+// Envíos y recojo: tarifas por distrito, sucursales y monto de envío gratis (supabase/envios_checkout.sql)
+function rowToDeliveryOption(r){
+  return{id:r.id,kind:r.kind,name:r.name,price:Number(r.price),detail:r.detail||"",active:r.active!==false,sort:r.sort||0};
+}
+async function fetchDeliveryConfig(c){
+  try{
+    const [opts,settings]=await Promise.all([
+      c.from("delivery_options").select("id,kind,name,price,detail,active,sort").order("kind").order("sort").order("id"),
+      c.from("store_settings").select("free_shipping_threshold").limit(1)
+    ]);
+    if(opts.error)throw opts.error;
+    if(settings.error)throw settings.error;
+    return{
+      options:opts.data.map(rowToDeliveryOption),
+      threshold:settings.data[0]?Number(settings.data[0].free_shipping_threshold):DEFAULT_FREE_SHIPPING
+    };
+  }catch(err){
+    // Si aún no se ejecutó envios_checkout.sql, la tienda sigue funcionando sin estas opciones
+    console.warn("No se pudieron cargar las opciones de entrega",err);
+    return null;
+  }
+}
+function freeShippingThreshold(){return DB.delivery?.threshold??DEFAULT_FREE_SHIPPING}
+function deliveryOptions(kind){return(DB.delivery?.options||[]).filter(o=>o.active&&(!kind||o.kind===kind))}
+// Costo de envío según el subtotal (el servidor vuelve a calcularlo al crear el pedido)
+function shippingCost(option,subtotal){
+  if(!option||option.kind!=="envio")return 0;
+  return subtotal>=freeShippingThreshold()?0:option.price;
 }
 
 function initDB(scope){dbScope=scope==="admin"?"admin":"tienda"}
@@ -82,7 +113,8 @@ async function refreshDB(){
       orders=r.data||[];
     }
   }
-  const next={products,orders};
+  const delivery=(dbScope==="tienda"||adminDataRole==="admin")?await fetchDeliveryConfig(c):null;
+  const next={products,orders,delivery};
   const changed=JSON.stringify(next)!==JSON.stringify(DB);
   DB=next;
   return changed;
@@ -118,4 +150,30 @@ async function apiCreateOrder(customer,items){
   rememberOrder(res.data);
   await refreshDB();
   return res.data;
+}
+
+// Buscar un pedido por número y DNI (desde cualquier dispositivo)
+async function apiFindOrder(id,dni){
+  const res=await requireClient().rpc("find_order",{p_id:id,p_dni:dni});
+  if(res.error)throw res.error;
+  if(!res.data)return null;
+  rememberOrder(res.data);
+  await refreshDB();
+  return res.data;
+}
+
+// Panel: editar opciones de entrega y el monto de envío gratis
+async function apiSaveDeliveryOption(option){
+  const row={kind:option.kind,name:option.name.trim(),price:Number(option.price)||0,detail:(option.detail||"").trim(),active:option.active!==false,sort:Number(option.sort)||0};
+  const c=requireClient();
+  const res=option.id?await c.from("delivery_options").update(row).eq("id",option.id).select():await c.from("delivery_options").insert(row).select();
+  return rowToDeliveryOption(oneRow(res,"No se pudo guardar: la sesión venció o no tienes permiso"));
+}
+async function apiDeleteDeliveryOption(id){
+  const res=await requireClient().from("delivery_options").delete().eq("id",id).select();
+  oneRow(res,"No se pudo eliminar: la sesión venció o no tienes permiso");
+}
+async function apiSaveFreeShipping(amount){
+  const res=await requireClient().from("store_settings").update({free_shipping_threshold:Number(amount),updated_at:new Date().toISOString()}).eq("id",true).select();
+  return Number(oneRow(res,"No se pudo guardar: la sesión venció o no tienes permiso").free_shipping_threshold);
 }

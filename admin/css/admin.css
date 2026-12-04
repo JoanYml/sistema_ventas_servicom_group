@@ -443,3 +443,21 @@ a.dashboard-alert:hover,button.dashboard-alert:hover{border-color:var(--chart-ac
 #supportReplyForm .primary-btn{margin-top:12px;font-size:12px}
 .support-admin button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:1050px){.support-inbox-layout{grid-template-columns:minmax(0,1fr)}.support-inbox-items{max-height:260px}}
+
+/* Envíos y recojo (admin/pedidos/envios.js) */
+.delivery-card{margin-top:22px}
+.delivery-head h2{margin:0 0 4px;font-size:20px;color:var(--ink)}
+.delivery-head p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.delivery-card h3{margin:24px 0 10px;font-size:15px;color:var(--ink)}
+.delivery-threshold{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.delivery-threshold label{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:var(--text)}
+.delivery-threshold input{width:160px}
+.delivery-threshold .orders-caption{flex-basis:100%;margin:0}
+.delivery-table input:not([type=checkbox]){width:100%;min-width:0;min-height:38px}
+.delivery-table td:nth-child(2) input[type=number]{max-width:120px}
+.delivery-table td:nth-child(4) input{max-width:80px}
+.delivery-table tr.delivery-new td{background:var(--surface-2)}
+.order-total.order-subtotal{background:transparent;margin-top:4px;padding:4px 16px;font-size:13px}
+.order-total.order-subtotal+.order-total:not(.order-subtotal){margin-top:8px}
+.mini-btn.danger{color:var(--red)}
+.mini-btn.danger:hover{border-color:var(--red);background:var(--red-soft)}
