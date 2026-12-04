@@ -8,9 +8,6 @@
     "start": "node scripts/servidor-dev.js"
   },
   "engines": {
-    "node": ">=22"
-  },
-  "dependencies": {
-    "ai": "^7.1.0"
+    "node": ">=20"
   }
 }

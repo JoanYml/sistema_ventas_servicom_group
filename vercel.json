@@ -1,11 +1,5 @@
 {
   "functions": {
-    "api/staff-users.js": {
-      "maxDuration": 60
-    },
-    "api/asistente.mjs": {
-      "maxDuration": 30,
-      "includeFiles": "compartido/js/{empresa,supabase-config}.js"
-    }
+    "api/staff-users.js": { "maxDuration": 60 }
   }
 }
