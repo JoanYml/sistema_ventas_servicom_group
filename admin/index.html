@@ -3,10 +3,11 @@
 <link rel="icon" type="image/png" href="../compartido/imagenes/logo-servicom.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../compartido/css/base.css">
 <link rel="stylesheet" href="css/admin.css">
 <link rel="stylesheet" href="gestion/gestion.css"><link rel="stylesheet" href="usuarios/usuarios.css">
+<link rel="stylesheet" href="../compartido/css/marca.css">
 <link rel="stylesheet" href="css/movil.css"></head>
 <body class="admin-body"><header class="topbar"><div class="brand"><img class="brand-mark" src="../compartido/imagenes/logo-servicom.png" alt="" width="44" height="44"><span>Servicom Group · Administración</span></div><nav><a href="../tienda/">← Volver a tienda</a><button id="logoutBtn" class="ghost-btn hidden" type="button">Cerrar sesión</button><button class="theme-switch" id="themeToggle" type="button" aria-label="Cambiar modo de color" title="Cambiar modo de color"><span class="theme-track"><span class="theme-thumb"><span class="theme-icon">☀</span></span></span></button></nav></header>
 <p id="staffSetupNotice" class="staff-setup-notice hidden" role="status">Activa los roles ejecutando supabase/roles.sql en Supabase. Tu acceso de administrador se conserva.</p>
@@ -22,7 +23,7 @@
 </nav></aside>
 <main class="admin-main">
 <section class="admin-view dashboard" data-panel="dashboard">
-  <div class="admin-title dashboard-title"><div><p class="eyebrow">CENTRO DE CONTROL</p><h1>Dashboard</h1><p>Una visión clara de tus ventas, pedidos e inventario.</p></div><button data-owner-only id="dashboardNewProduct" class="primary-btn" type="button">＋ Nuevo producto</button></div>
+  <div class="admin-title dashboard-title"><div><p class="eyebrow">Centro de control</p><h1>Dashboard</h1><p>Una visión clara de tus ventas, pedidos e inventario.</p></div><button data-owner-only id="dashboardNewProduct" class="primary-btn" type="button">＋ Nuevo producto</button></div>
   <div class="dashboard-toolbar">
     <label class="dashboard-period" for="dashboardPeriod">Período de ventas<select id="dashboardPeriod"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label>
     <span id="dashboardSync" class="dashboard-sync" role="status">Esperando datos…</span>
@@ -32,7 +33,7 @@
   <div class="stats dashboard-stats" id="stats"></div>
   <div id="dashboardAlerts" class="dashboard-alerts"></div>
   <div class="dashboard-charts">
-    <section class="admin-card sales-card"><div class="section-head compact"><div><p class="eyebrow">EVOLUCIÓN DEL NEGOCIO</p><h2>Ventas por día</h2><p id="salesRange"></p></div><span class="chart-key"><i></i> Importe de pedidos</span></div><div id="salesChart"></div></section>
+    <section class="admin-card sales-card"><div class="section-head compact"><div><p class="eyebrow">Evolución del negocio</p><h2>Ventas por día</h2><p id="salesRange"></p></div><span class="chart-key"><i></i> Importe de pedidos</span></div><div id="salesChart"></div></section>
     <section class="admin-card"><div class="section-head compact"><div><h2>Estado de pedidos</h2><p>Distribución del período seleccionado.</p></div></div><div id="orderStatusChart"></div></section>
   </div>
   <div class="dash-grid">
@@ -43,7 +44,7 @@
   </div>
   <div class="dashboard-footer"><span>Los indicadores de inventario y pedidos pendientes incluyen todo el historial.</span></div>
 </section>
-<section class="admin-view hidden" data-panel="productos"><div class="admin-title"><div><p class="eyebrow">CATÁLOGO</p><h1>Productos</h1><p>Todos los productos del catálogo. Filtra por nombre, categoría o stock y edita cada producto.</p></div><button id="addProduct" class="primary-btn">+ Nuevo producto</button></div>
+<section class="admin-view hidden" data-panel="productos"><div class="admin-title"><div><p class="eyebrow">Catálogo</p><h1>Productos</h1><p>Todos los productos del catálogo. Filtra por nombre, categoría o stock y edita cada producto.</p></div><button id="addProduct" class="primary-btn">+ Nuevo producto</button></div>
 <section class="admin-card"><div class="product-filters">
 <label class="filter-field filter-search">Buscar por nombre<input id="filterName" type="search" placeholder="Ej. Laptop" autocomplete="off"></label>
 <label class="filter-field">Categoría<select id="filterCategory"></select></label>
@@ -52,7 +53,7 @@
 <p id="productsCount" class="products-count"></p>
 <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio (S/)</th><th>Stock</th><th>Activo</th><th>Acciones</th></tr></thead><tbody id="productsTable"></tbody></table></div></section></section>
 <section class="admin-view hidden orders-view" data-panel="pedidos">
-  <div class="admin-title"><div><p class="eyebrow">GESTIÓN DE VENTAS</p><h1>Pedidos</h1><p>Organiza las entregas y consulta cada compra en un solo lugar.</p></div><div class="orders-header-actions"><button id="ordersRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="ordersExport" class="primary-btn" type="button">↓ Exportar CSV</button></div></div>
+  <div class="admin-title"><div><p class="eyebrow">Gestión de ventas</p><h1>Pedidos</h1><p>Organiza las entregas y consulta cada compra en un solo lugar.</p></div><div class="orders-header-actions"><button id="ordersRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="ordersExport" class="primary-btn" type="button">↓ Exportar CSV</button></div></div>
   <p class="orders-caption">Resumen de todos los pedidos · Importes en soles · Pagos simulados</p>
   <div id="ordersSummary" class="orders-summary"></div>
   <section class="admin-card orders-card">
@@ -71,7 +72,7 @@
   </section>
 </section>
 <section class="admin-view hidden support-admin" data-panel="atencion">
-  <div class="admin-title"><div><p class="eyebrow">ATENCIÓN AL CLIENTE</p><h1>Consultas de la tienda</h1><p>Responde a las personas que solicitaron ayuda desde el chat.</p></div><button id="supportInboxRefresh" class="secondary-btn" type="button">↻ Actualizar</button></div>
+  <div class="admin-title"><div><p class="eyebrow">Atención al cliente</p><h1>Consultas de la tienda</h1><p>Responde a las personas que solicitaron ayuda desde el chat.</p></div><button id="supportInboxRefresh" class="secondary-btn" type="button">↻ Actualizar</button></div>
   <p id="supportInboxFeedback" class="orders-caption" role="status"></p>
   <div class="support-inbox-layout">
     <section class="admin-card support-inbox-list"><label class="filter-field">Buscar consulta<input id="supportInboxSearch" type="search" placeholder="Nombre o mensaje…" autocomplete="off"></label><label class="filter-field">Mostrar<select id="supportInboxFilter"><option value="open">Abiertas</option><option value="pending">Por responder</option><option value="closed">Cerradas</option><option value="all">Todas</option></select></label><p id="supportInboxCount" class="orders-caption"></p><div id="supportInboxItems" class="support-inbox-items"></div></section>
@@ -81,13 +82,13 @@
   </div>
 </section>
 <section class="admin-view hidden business-view" data-panel="empleados">
- <div class="admin-title"><div><p class="eyebrow">PERSONAS Y SUCURSALES</p><h1>Empleados</h1><p>El equipo de Chimbote y Nuevo Chimbote, en un solo lugar.</p></div><div class="business-actions"><button id="employeesRefresh" type="button" class="secondary-btn">↻ Actualizar</button><button id="employeesExport" type="button" class="secondary-btn" disabled>Exportar CSV</button><button id="employeesNew" type="button" class="primary-btn" disabled>＋ Nuevo empleado</button></div></div>
+ <div class="admin-title"><div><p class="eyebrow">Personas y sucursales</p><h1>Empleados</h1><p>El equipo de Chimbote y Nuevo Chimbote, en un solo lugar.</p></div><div class="business-actions"><button id="employeesRefresh" type="button" class="secondary-btn">↻ Actualizar</button><button id="employeesExport" type="button" class="secondary-btn" disabled>Exportar CSV</button><button id="employeesNew" type="button" class="primary-btn" disabled>＋ Nuevo empleado</button></div></div>
  <p id="employeesFeedback" class="business-feedback" role="status">Abre el apartado para cargar las fichas.</p><div id="employeeSummary" class="business-stats"></div>
  <section class="admin-card"><div class="business-filters"><label class="filter-field business-search">Buscar empleado<input id="employeeSearch" type="search" placeholder="Nombre, documento, código o cargo"></label><label class="filter-field">Sucursal<select id="employeeBranch"><option value="">Todas las sucursales</option></select></label><label class="filter-field">Situación<select id="employeeStatus"><option value="">Todas</option><option value="active">Activo</option><option value="leave">De licencia</option><option value="inactive">Inactivo</option></select></label></div><p id="employeeCount" class="business-caption" role="status"></p><div class="table-wrap business-table"><table><thead><tr><th>Empleado</th><th>Sucursal / Cargo</th><th>Contacto</th><th>Situación</th><th>Acciones</th></tr></thead><tbody id="employeeTable"><tr><td colspan="5">Las fichas se cargarán desde Supabase.</td></tr></tbody></table></div><div class="business-pagination"><button id="employeesPrev" type="button" class="secondary-btn">← Anterior</button><span id="employeesPage"></span><button id="employeesNext" type="button" class="secondary-btn">Siguiente →</button></div></section>
  <p class="business-caption">Las fichas no crean cuentas de acceso. Dar de baja conserva los datos y el historial. El listado se actualiza cada 15 segundos.</p>
 </section>
 <section class="admin-view hidden business-view" data-panel="contabilidad">
- <div class="admin-title"><div><p class="eyebrow">CONTROL FINANCIERO</p><h1>Contabilidad</h1><p>Ingresos generales de ventas y compras registradas manualmente.</p></div><div class="business-actions"><button id="financeRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="financeNewCash" class="secondary-btn" type="button" disabled>Otros movimientos</button><button id="financeNewPurchase" class="primary-btn" type="button" disabled>＋ Registrar compra</button></div></div>
+ <div class="admin-title"><div><p class="eyebrow">Control financiero</p><h1>Contabilidad</h1><p>Ingresos generales de ventas y compras registradas manualmente.</p></div><div class="business-actions"><button id="financeRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="financeNewCash" class="secondary-btn" type="button" disabled>Otros movimientos</button><button id="financeNewPurchase" class="primary-btn" type="button" disabled>＋ Registrar compra</button></div></div>
  <p class="business-caption">Cada pedido genera un ingreso general automático por su total, sin asignarlo a una sucursal. Las compras se registran manualmente. El pago de la tienda sigue siendo simulado; estos registros no acreditan un cobro bancario real.</p>
  <div class="admin-card finance-filter-card"><div class="business-filters"><label class="filter-field">Ámbito<select id="financeBranch"><option value="">Todas las sucursales</option></select></label><label class="filter-field">Desde<input id="financeFrom" type="date"></label><label class="filter-field">Hasta<input id="financeTo" type="date"></label><button id="financeApply" class="secondary-btn" type="button">Aplicar</button></div><p class="business-caption">El rango se aplica a ventas, compras, diario y reportes. Las cuentas por cobrar/pagar muestran saldos actuales de todas las fechas.</p></div>
  <div class="admin-card finance-sales-status"><div><h2>Ingresos automáticos de ventas</h2><p id="financeSalesState" class="business-caption" role="status">Comprobando integración de ventas…</p></div><div class="business-actions"><button id="financeSalesConfigure" class="secondary-btn hidden" type="button">Cuenta de destino</button><button id="financeSalesRetry" class="secondary-btn" type="button" disabled>Reintentar pendientes</button></div></div>
@@ -104,7 +105,7 @@
  <p class="business-caption">Reportes internos sobre los datos registrados. No se emiten comprobantes SUNAT ni se calculan automáticamente impuestos o planillas. Los asientos manuales permiten registrar tributos, costos y saldos de apertura con los importes que correspondan.</p>
 </section>
 <section class="admin-view hidden" data-panel="usuarios">
- <div class="admin-title"><div><p class="eyebrow">EQUIPO Y ACCESOS</p><h1>Usuarios</h1><p>Gestiona las cuentas del equipo y consulta el historial de sus acciones.</p></div><div class="users-row-actions"><button id="usersRefresh" class="secondary-btn" type="button">Actualizar</button><button id="usersNew" class="primary-btn" type="button" disabled>＋ Crear usuario</button></div></div>
+ <div class="admin-title"><div><p class="eyebrow">Equipo y accesos</p><h1>Usuarios</h1><p>Gestiona las cuentas del equipo y consulta el historial de sus acciones.</p></div><div class="users-row-actions"><button id="usersRefresh" class="secondary-btn" type="button">Actualizar</button><button id="usersNew" class="primary-btn" type="button" disabled>＋ Crear usuario</button></div></div>
  <p id="usersFeedback" class="business-feedback" role="status">Selecciona Usuarios para cargar las cuentas.</p>
  <p class="business-caption"><a href="../docs/usuarios-del-panel.md" target="_blank" rel="noopener">Guía del módulo y activación</a></p>
  <p id="usersServerNotice" role="status" hidden><span id="usersServerReason"></span> Puedes consultar usuarios, cambiar permisos y revisar su actividad. <a href="../docs/usuarios-del-panel.md" target="_blank" rel="noopener">Instrucciones de activación</a>.</p>
@@ -168,6 +169,7 @@
     </div>
   </div>
 </div>
-<div id="loginModal" class="modal hidden"><div class="modal-card login-card"><p class="eyebrow">ACCESO DEL EQUIPO</p><h2>Iniciar sesión</h2><form id="loginForm" class="form-grid"><label class="span-2">Correo<input name="email" type="email" required autocomplete="username"></label><label class="span-2">Contraseña<input name="password" type="password" required autocomplete="current-password"></label><p id="loginError" class="login-error span-2 hidden" role="alert"></p><button type="submit" id="loginBtn" class="primary-btn span-2">Entrar</button></form></div></div>
+<div id="loginModal" class="modal hidden"><div class="modal-card login-card"><p class="eyebrow">Acceso del equipo</p><h2>Iniciar sesión</h2><form id="loginForm" class="form-grid"><label class="span-2">Correo<input name="email" type="email" required autocomplete="username"></label><label class="span-2">Contraseña<input name="password" type="password" required autocomplete="current-password"></label><p id="loginError" class="login-error span-2 hidden" role="alert"></p><button type="submit" id="loginBtn" class="primary-btn span-2">Entrar</button></form></div></div>
 <div id="toast" class="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../compartido/js/supabase-config.js"></script><script src="../compartido/js/tema.js"></script><script src="../compartido/js/datos.js"></script><script src="../compartido/js/utilidades.js"></script><script src="../compartido/js/producto-detalles.js"></script><script src="../compartido/js/soporte-api.js"></script><script src="acceso.js"></script><script src="panel/metricas.js"></script><script src="panel/panel.js"></script><script src="pedidos/consultas.js"></script><script src="pedidos/pedidos.js"></script><script src="catalogo/productos.js"></script><script src="catalogo/categorias.js"></script><script src="catalogo/imagenes.js"></script><script src="catalogo/formulario-producto.js"></script><script src="soporte/bandeja.js"></script><script src="gestion/calculos.js"></script><script src="gestion/api.js"></script><script src="gestion/comun.js"></script><script src="gestion/empleados.js"></script><script src="gestion/contabilidad.js"></script><script src="gestion/ventas-compras.js"></script><script src="usuarios/usuarios.js"></script><script src="panel/navegacion.js"></script><script src="principal.js"></script>
-<script src="tablas-moviles.js"></script></body></html>
+<script src="tablas-moviles.js"></script>
+<script src="../compartido/js/animaciones.js"></script></body></html>

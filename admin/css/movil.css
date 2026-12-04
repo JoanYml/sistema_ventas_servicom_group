@@ -65,8 +65,8 @@
   .mobile-cards .row-actions .mini-btn{flex:1;white-space:nowrap}
   .mobile-cards .order-open-btn{width:100%;justify-content:center}
   .mobile-cards td[data-label=""] button,.mobile-cards td[data-label="Acciones"] button{min-height:40px}
-  .dark-mode .mobile-cards tr{background:#111827;border-color:#26324a}
-  .dark-mode .mobile-cards td{border-bottom-color:#26324a}
+  .dark-mode .mobile-cards tr{background:var(--surface);border-color:var(--line-soft)}
+  .dark-mode .mobile-cards td{border-bottom-color:var(--line-soft)}
 }
 
 /* ---------- Celulares (hasta 700 px) ---------- */
@@ -80,7 +80,7 @@
   .topbar nav>a,.topbar nav>button:not(.theme-switch){min-height:40px;display:inline-flex;align-items:center;padding:8px 10px;font-size:13px}
 
   .sidebar{position:sticky;top:0;z-index:15;padding:8px 12px 0;background:var(--surface);box-shadow:0 6px 16px rgba(11,18,32,.06)}
-  .dark-mode .sidebar{background:#111827}
+  .dark-mode .sidebar{background:var(--surface)}
   .staff-session{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:2px 4px 8px;margin:0;font-size:12px}
   .staff-session span{font-size:12px}
   /* Pestañas deslizables con un degradado que indica que hay más */
