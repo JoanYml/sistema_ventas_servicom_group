@@ -7,7 +7,9 @@ const sb=(window.supabase&&typeof SUPABASE_URL==="string"&&!SUPABASE_URL.include
 let DB={products:[],orders:[],delivery:null};
 const DEFAULT_FREE_SHIPPING=150;
 let dbScope="tienda";
-let adminDataRole=null,adminDashboardDays=30;
+let adminDataRole=null;
+// Rango del dashboard {preset,from,to}; lo define admin/panel/panel.js
+let adminDashboardRange=null;
 function configureAdminData(role){adminDataRole=role;DB={products:[],orders:[],delivery:null}}
 
 function getDB(){return DB}
@@ -93,8 +95,7 @@ async function readAllAdminRows(client,table,column,ascending=true,columns="*"){
 async function refreshDB(){
   const c=requireClient();
   if(dbScope==="admin"&&adminDataRole==='accountant'){
-    const {data,error}=await c.rpc('get_staff_dashboard',{p_days:adminDashboardDays});if(error)throw error;
-    const next={products:[],orders:[],dashboard:data},changed=JSON.stringify(next)!==JSON.stringify(DB);DB=next;return changed;
+    const next={products:[],orders:[],delivery:null,dashboard:await fetchDashboardReport(c)},changed=JSON.stringify(next)!==JSON.stringify(DB);DB=next;return changed;
   }
   if(dbScope==="admin"&&!['admin','employee'].includes(adminDataRole))throw new Error('La cuenta no tiene acceso al panel.');
   const prod=dbScope==="admin"
@@ -115,6 +116,7 @@ async function refreshDB(){
   }
   const delivery=(dbScope==="tienda"||adminDataRole==="admin")?await fetchDeliveryConfig(c):null;
   const next={products,orders,delivery};
+  if(dbScope==="admin"&&adminDataRole==="admin")next.dashboard=await fetchDashboardReport(c);
   const changed=JSON.stringify(next)!==JSON.stringify(DB);
   DB=next;
   return changed;
@@ -176,4 +178,18 @@ async function apiDeleteDeliveryOption(id){
 async function apiSaveFreeShipping(amount){
   const res=await requireClient().from("store_settings").update({free_shipping_threshold:Number(amount),updated_at:new Date().toISOString()}).eq("id",true).select();
   return Number(oneRow(res,"No se pudo guardar: la sesión venció o no tienes permiso").free_shipping_threshold);
+}
+
+// Dashboard: reporte del rango elegido (supabase/dashboard.sql).
+// Si falla, se guarda el error para mostrar un aviso sin romper el panel.
+async function fetchDashboardReport(c){
+  if(!adminDashboardRange)return null;
+  const {data,error}=await c.rpc("get_dashboard_report",{p_from:adminDashboardRange.from,p_to:adminDashboardRange.to});
+  if(error){console.warn("No se pudo cargar el dashboard",error);return{error:{code:error.code,message:error.message}}}
+  return data;
+}
+async function reloadDashboardReport(){
+  const report=await fetchDashboardReport(requireClient());
+  if(report?.error&&!["PGRST202","42883"].includes(report.error.code))throw new Error(report.error.message);
+  DB={...DB,dashboard:report};
 }

@@ -58,6 +58,9 @@
   --shadow-brand:0 10px 26px rgba(79,195,245,.22);
 }
 
+/* Lo que lleva el atributo hidden nunca se muestra, aunque tenga display propio */
+[hidden]{display:none!important}
+
 /* ---------- 2. Tipografía ---------- */
 body{font-family:var(--font-body);color:var(--text);background:var(--paper)}
 h1,h2,h3,.brand{font-family:var(--font-display);letter-spacing:-.02em}

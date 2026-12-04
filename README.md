@@ -7,7 +7,7 @@ Sistema web de venta de productos tecnológicos y gestión administrativa. La ti
 - Tienda con búsqueda, categorías, filtros, favoritos y detalle de productos.
 - Carrito con cantidades y avisos de cambios de precio y disponibilidad.
 - Registro de pedidos con datos de entrega, pago simulado y seguimiento.
-- Chat de preguntas frecuentes con respuestas programadas y atención de un encargado.
+- Asistente con IA en el chat de la tienda: responde con el catálogo, precios, stock, envíos y políticas públicas, y deriva a un encargado cuando hace falta. Si la IA no está disponible, usa las respuestas automáticas.
 - Dashboard con ventas, pedidos, ticket promedio, gráficos e inventario.
 - Gestión de productos, pedidos, empleados, usuarios y permisos.
 - Contabilidad con ingresos automáticos por ventas, compras manuales, reportes y cierres mensuales.
@@ -27,6 +27,8 @@ En el SQL Editor del proyecto, ejecuta completos los archivos en este orden:
 5. [ventas_contabilidad.sql](supabase/ventas_contabilidad.sql): ingresos automáticos de pedidos y compras manuales.
 6. [usuarios_auditoria.sql](supabase/usuarios_auditoria.sql): administración de cuentas e historial de acciones.
 7. [envios_checkout.sql](supabase/envios_checkout.sql): tarifas de envío por distrito, recojo en sucursal, boleta o factura y búsqueda de pedidos por número y DNI. Reemplaza la función `create_order` de `schema.sql`, así que debe ejecutarse siempre después de él.
+8. [dashboard.sql](supabase/dashboard.sql): reporte del dashboard por rango de fechas (ventas, compras a proveedores, productos, pronóstico y reposición). Solo lee datos.
+9. [asistente.sql](supabase/asistente.sql): límite de mensajes del asistente con IA (20 cada 10 minutos por visitante y 1500 al día en total). Solo lo usa el servidor.
 
 Si reinstalas un módulo anterior, vuelve a ejecutar los posteriores en el mismo orden. Subir archivos a GitHub o desplegar en Vercel no ejecuta estos SQL.
 
@@ -48,9 +50,10 @@ En [compartido/js/supabase-config.js](compartido/js/supabase-config.js), configu
 
 ## Ejecutar en local
 
-Se requiere Node.js 20 o superior. El servidor utiliza las bibliotecas incluidas en Node.js y no necesita dependencias adicionales.
+Se requiere Node.js 22 o superior.
 
 ```bash
+npm install
 npm run dev
 ```
 
@@ -63,7 +66,7 @@ Para usar otro puerto:
 npm run dev -- --port 3000
 ```
 
-El servidor recarga la página al guardar cambios. Crear cuentas y restablecer contraseñas requiere las variables privadas indicadas en la siguiente sección. En local se pueden guardar en `.env.local`, que está excluido de Git, y cargar con Node.js 20.6 o superior:
+El servidor recarga la página al guardar cambios. Crear cuentas y restablecer contraseñas requiere las variables privadas indicadas en la siguiente sección. En local se pueden guardar en `.env.local`, que está excluido de Git, y cargar con Node.js 22:
 
 ```bash
 node --env-file=.env.local scripts/servidor-dev.js
@@ -79,6 +82,17 @@ Para administrar cuentas desde el panel, agrega estas variables al entorno **Pro
 | `SUPABASE_SERVICE_ROLE_KEY` | Clave privada `service_role` del proyecto. Configúrala como Secret. |
 
 La función [api/staff-users.js](api/staff-users.js) valida la sesión y el rol de administrador antes de crear cuentas o cambiar contraseñas. La clave privada no se incluye en los archivos del navegador.
+
+### Asistente con IA
+
+[api/asistente.mjs](api/asistente.mjs) usa [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) con el [AI SDK](https://ai-sdk.dev). En Vercel se autentica solo; no necesita clave.
+
+- **Qué puede consultar:** productos activos, categorías, tarifas de envío, sucursales de recojo y los datos públicos de `compartido/js/empresa.js`. Lee Supabase con la clave pública, así que las reglas de seguridad le impiden ver pedidos, clientes, finanzas o el panel aunque alguien intente engañarlo.
+- **Qué no responde:** ventas, costos, proveedores, empleados, pedidos de otras personas ni temas ajenos a la tienda. No cambia ni cancela pedidos.
+- **Modelo:** `google/gemini-3.1-flash-lite` por defecto. Para cambiarlo, agrega la variable `AI_GATEWAY_MODEL` con otro modelo de AI Gateway.
+- **Créditos:** AI Gateway exige un método de pago registrado en el equipo de Vercel para usar los créditos gratuitos. Conviene fijar un presupuesto en *AI Gateway → Budgets*.
+- **Límite de uso:** script 9 de Supabase. Sin `SUPABASE_SERVICE_ROLE_KEY` se usa un límite aproximado por instancia.
+- **En local:** define `AI_GATEWAY_API_KEY` en `.env.local`. Sin ella, el chat usa las respuestas automáticas.
 
 ## Accesos del equipo
 
