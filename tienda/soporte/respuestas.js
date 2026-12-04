@@ -44,7 +44,7 @@ function supportAnswer(message,context={}){
     return answer(`La tienda anuncia un plazo referencial de 24–48 horas.${promotion} Confirma con un encargado la cobertura, la fecha y cualquier costo de entrega aplicable a tu dirección.`,[human,{type:"cart",label:"Ver carrito"}],"shipping");
   }
   if(/\b(pago|pagos|pagar|tarjeta|tarjetas|yape|plin|transferencia|deposito|efectivo|cobro|cobraron|voucher|boleta|factura)\b/.test(text)){
-    return answer("Esta tienda funciona como demostración: el pago con tarjeta y el voucher son simulados, no se realiza ningún cargo real. No ingreses datos de una tarjeta real. Para consultar otros medios de pago o comprobantes, habla con un encargado.",[human],"payment");
+    return answer("Pagas en la página segura de Mercado Pago con tarjeta de crédito o débito, Yape o saldo de Mercado Pago. Tu pedido se confirma apenas se aprueba el pago. Nunca te pediremos datos de tarjeta por el chat.",[human],"payment");
   }
   if(/\b(horario|horarios|direccion|ubicacion|local|tienda fisica|abren|cierran|descuento|descuentos|cupon|cupones)\b/.test(text)){
     return answer("No tengo información confirmada sobre horarios, ubicación física ni descuentos adicionales. Un encargado puede ayudarte a confirmarlos.",[human],"policy");
@@ -57,7 +57,7 @@ function supportAnswer(message,context={}){
     return answer(products.length?"Puedes ver precios y disponibilidad en cada producto del catálogo. Dime el nombre del producto o su categoría para buscar una opción. Si no lo encuentras, consulta con un encargado.":"No tengo información del catálogo para confirmar precios o stock en este momento. Abre el catálogo o consulta con un encargado.",[catalog,human],"products");
   }
   if(/\b(comprar|compra|carrito|agregar|anadir|registrar|registro|cuenta)\b/.test(text)){
-    return answer("Elige un producto del catálogo, agrégalo al carrito y pulsa «Continuar compra». Completa los datos de entrega y continúa al pago simulado. No necesitas crear una cuenta para comprar. Al terminar, encontrarás la constancia y el seguimiento en «Mis pedidos».",[catalog,{type:"cart",label:"Abrir carrito"}],"purchase");
+    return answer("Elige un producto del catálogo, agrégalo al carrito y pulsa «Continuar compra». Completa los datos de entrega y paga con Mercado Pago. No necesitas crear una cuenta para comprar. Al terminar, encontrarás la constancia y el seguimiento en «Mis pedidos».",[catalog,{type:"cart",label:"Abrir carrito"}],"purchase");
   }
   if(/\b(gracias|perfecto|listo|genial)\b/.test(text))return answer("¡Con gusto! Si necesitas otra cosa, puedes preguntarme o hablar con un encargado.",[human],"thanks");
   if(/\b(hola|buenas|buenos dias|buenas tardes|buenas noches|ayuda|ayudar)\b/.test(text))return answer("¡Hola! Soy el asistente virtual de Servicom Group. Puedo ayudarte con productos, compras, envíos, pagos y seguimiento de pedidos. ¿Qué necesitas?",[{type:"question",label:"Cómo comprar",question:"¿Cómo comprar?"},human],"greeting");

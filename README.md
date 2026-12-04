@@ -6,7 +6,7 @@ Sistema web de venta de productos tecnológicos y gestión administrativa. La ti
 
 - Tienda con búsqueda, categorías, filtros, favoritos y detalle de productos.
 - Carrito con cantidades y avisos de cambios de precio y disponibilidad.
-- Registro de pedidos con datos de entrega, pago simulado y seguimiento.
+- Pago con Mercado Pago (tarjeta, Yape y saldo): el pedido se crea solo cuando el pago se aprueba, con el stock reservado mientras se paga.
 - Chat de preguntas frecuentes con respuestas programadas y atención de un encargado.
 - Dashboard con ventas, pedidos, ticket promedio, gráficos e inventario.
 - Gestión de productos, pedidos, empleados, usuarios y permisos.
@@ -14,7 +14,7 @@ Sistema web de venta de productos tecnológicos y gestión administrativa. La ti
 - Historial de acciones del equipo, con búsqueda y filtros por usuario, rol y apartado.
 - Diseño adaptable a celulares y modo claro u oscuro.
 
-El pago y las constancias de compra son simulados. No se realizan cargos bancarios ni se emiten comprobantes tributarios.
+La constancia de pedido no reemplaza a la boleta o factura: los comprobantes electrónicos todavía no se emiten desde el sistema.
 
 ## Instalación de Supabase
 
@@ -28,6 +28,7 @@ En el SQL Editor del proyecto, ejecuta completos los archivos en este orden:
 6. [usuarios_auditoria.sql](supabase/usuarios_auditoria.sql): administración de cuentas e historial de acciones.
 7. [envios_checkout.sql](supabase/envios_checkout.sql): tarifas de envío por distrito, recojo en sucursal, boleta o factura y búsqueda de pedidos por número y DNI. Reemplaza la función `create_order` de `schema.sql`, así que debe ejecutarse siempre después de él.
 8. [dashboard.sql](supabase/dashboard.sql): reporte del dashboard por rango de fechas (ventas, compras a proveedores, productos, pronóstico y reposición). Solo lee datos.
+9. [pagos.sql](supabase/pagos.sql): pagos con Mercado Pago. Reserva el stock mientras el cliente paga y crea el pedido cuando el pago se aprueba. Desde aquí `create_order` ya no se puede llamar desde el navegador.
 
 Si reinstalas un módulo anterior, vuelve a ejecutar los posteriores en el mismo orden. Subir archivos a GitHub o desplegar en Vercel no ejecuta estos SQL.
 
@@ -80,6 +81,18 @@ Para administrar cuentas desde el panel, agrega estas variables al entorno **Pro
 | `SUPABASE_SERVICE_ROLE_KEY` | Clave privada `service_role` del proyecto. Configúrala como Secret. |
 
 La función [api/staff-users.js](api/staff-users.js) valida la sesión y el rol de administrador antes de crear cuentas o cambiar contraseñas. La clave privada no se incluye en los archivos del navegador.
+
+### Pagos con Mercado Pago
+
+| Variable | Contenido |
+| --- | --- |
+| `MP_ACCESS_TOKEN` | Access Token de tu aplicación en Mercado Pago Developers. Configúrala como Sensitive. También se acepta `MC_ACCESS_TOKEN`. |
+| `SITE_URL` | Opcional. Dirección pública de la tienda (por ejemplo `https://mitienda.pe`) si usas un dominio propio. |
+
+- [api/pago.js](api/pago.js) crea el pago (Checkout Pro) con los precios de la base de datos, consulta su estado y permite cancelarlo.
+- [api/pago-webhook.js](api/pago-webhook.js) recibe los avisos de Mercado Pago. Nunca confía en el aviso: consulta el pago a Mercado Pago y solo crea el pedido si está aprobado, en soles y por el monto exacto.
+- El cliente tiene 30 minutos para pagar; después el stock reservado vuelve al catálogo. No se ofrecen pagos en efectivo o agentes porque tardan días.
+- **Pruebas:** usa las credenciales de prueba y paga con una cuenta compradora de prueba (Mercado Pago Developers → Cuentas de prueba) y las tarjetas de prueba. **Para cobrar de verdad**, cambia `MP_ACCESS_TOKEN` por el Access Token de producción y vuelve a desplegar.
 
 ## Accesos del equipo
 

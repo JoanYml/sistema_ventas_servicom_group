@@ -62,3 +62,18 @@
   .order-lookup{grid-template-columns:1fr}
   .checkout-actions{grid-template-columns:1fr 2fr}
 }
+
+/* Pago con Mercado Pago */
+.pay-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:4px 0 14px;background:var(--surface-2,transparent)}
+.pay-box p{margin:0 0 8px}
+.pay-methods{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pay-methods li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:600}
+.pay-status{text-align:center;padding:18px 6px 6px}
+.pay-status h2{margin:10px 0 6px}
+.pay-status p{margin:0 auto;max-width:44ch;color:var(--muted)}
+.pay-status.is-error h2{color:var(--danger,#c0392b)}
+.pay-status-actions{justify-content:center;flex-wrap:wrap}
+.pay-spinner{display:inline-block;width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);animation:pay-spin .9s linear infinite}
+@keyframes pay-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pay-spinner{animation-duration:2.4s}}
+

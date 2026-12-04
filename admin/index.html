@@ -72,7 +72,7 @@
 <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio (S/)</th><th>Stock</th><th>Activo</th><th>Acciones</th></tr></thead><tbody id="productsTable"></tbody></table></div></section></section>
 <section class="admin-view hidden orders-view" data-panel="pedidos">
   <div class="admin-title"><div><p class="eyebrow">Gestión de ventas</p><h1>Pedidos</h1><p>Organiza las entregas y consulta cada compra en un solo lugar.</p></div><div class="orders-header-actions"><button id="ordersRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="ordersExport" class="primary-btn" type="button">↓ Exportar CSV</button></div></div>
-  <p class="orders-caption">Resumen de todos los pedidos · Importes en soles · Pagos simulados</p>
+  <p class="orders-caption">Resumen de todos los pedidos · Importes en soles · Pagos con Mercado Pago</p>
   <div id="ordersSummary" class="orders-summary"></div>
   <section class="admin-card orders-card">
     <div class="orders-card-heading"><div><h2>Listado de pedidos</h2><p>Busca un pedido o combina los filtros para encontrarlo.</p></div><button id="ordersClear" class="dashboard-link" type="button">Limpiar filtros</button></div>
@@ -111,7 +111,7 @@
 </section>
 <section class="admin-view hidden business-view" data-panel="contabilidad">
  <div class="admin-title"><div><p class="eyebrow">Control financiero</p><h1>Contabilidad</h1><p>Ingresos generales de ventas y compras registradas manualmente.</p></div><div class="business-actions"><button id="financeRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="financeNewCash" class="secondary-btn" type="button" disabled>Otros movimientos</button><button id="financeNewPurchase" class="primary-btn" type="button" disabled>＋ Registrar compra</button></div></div>
- <p class="business-caption">Cada pedido genera un ingreso general automático por su total, sin asignarlo a una sucursal. Las compras se registran manualmente. El pago de la tienda sigue siendo simulado; estos registros no acreditan un cobro bancario real.</p>
+ <p class="business-caption">Cada pedido genera un ingreso general automático por su total, sin asignarlo a una sucursal. Las compras se registran manualmente. Solo se registran pedidos con el pago aprobado por Mercado Pago; los pedidos anteriores a la activación de los pagos fueron de prueba.</p>
  <div class="admin-card finance-filter-card"><div class="business-filters"><label class="filter-field">Ámbito<select id="financeBranch"><option value="">Todas las sucursales</option></select></label><label class="filter-field">Desde<input id="financeFrom" type="date"></label><label class="filter-field">Hasta<input id="financeTo" type="date"></label><button id="financeApply" class="secondary-btn" type="button">Aplicar</button></div><p class="business-caption">El rango se aplica a ventas, compras, diario y reportes. Las cuentas por cobrar/pagar muestran saldos actuales de todas las fechas.</p></div>
  <div class="admin-card finance-sales-status"><div><h2>Ingresos automáticos de ventas</h2><p id="financeSalesState" class="business-caption" role="status">Comprobando integración de ventas…</p></div><div class="business-actions"><button id="financeSalesConfigure" class="secondary-btn hidden" type="button">Cuenta de destino</button><button id="financeSalesRetry" class="secondary-btn" type="button" disabled>Reintentar pendientes</button></div></div>
  <p id="financeFeedback" class="business-feedback" role="status">Selecciona el apartado para cargar la información.</p>

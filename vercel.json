@@ -1,5 +1,13 @@
 {
   "functions": {
-    "api/staff-users.js": { "maxDuration": 60 }
+    "api/staff-users.js": {
+      "maxDuration": 60
+    },
+    "api/pago.js": {
+      "maxDuration": 30
+    },
+    "api/pago-webhook.js": {
+      "maxDuration": 30
+    }
   }
 }

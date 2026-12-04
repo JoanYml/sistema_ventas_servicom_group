@@ -50,6 +50,12 @@ function handle(req, res) {
     });
     return;
   }
+  if (pathname === "/api/pago" || pathname === "/api/pago-webhook") {
+    require(`../api${pathname.slice(4)}.js`)(req, res).catch(() => {
+      if (!res.headersSent) send(res, 500, "No se pudo completar la operación");
+    });
+    return;
+  }
   if (pathname.startsWith("/api/")) return send(res, 404, "No encontrado");
   if (pathname.split("/").some(part => part.startsWith("."))) return send(res, 403, "Acceso denegado");
 
