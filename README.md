@@ -27,6 +27,7 @@ En el SQL Editor del proyecto, ejecuta completos los archivos en este orden:
 5. [ventas_contabilidad.sql](supabase/ventas_contabilidad.sql): ingresos automáticos de pedidos y compras manuales.
 6. [usuarios_auditoria.sql](supabase/usuarios_auditoria.sql): administración de cuentas e historial de acciones.
 7. [envios_checkout.sql](supabase/envios_checkout.sql): tarifas de envío por distrito, recojo en sucursal, boleta o factura y búsqueda de pedidos por número y DNI. Reemplaza la función `create_order` de `schema.sql`, así que debe ejecutarse siempre después de él.
+8. [dashboard.sql](supabase/dashboard.sql): reporte del dashboard por rango de fechas (ventas, compras a proveedores, productos, pronóstico y reposición). Solo lee datos.
 
 Si reinstalas un módulo anterior, vuelve a ejecutar los posteriores en el mismo orden. Subir archivos a GitHub o desplegar en Vercel no ejecuta estos SQL.
 

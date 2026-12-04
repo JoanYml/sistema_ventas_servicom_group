@@ -23,26 +23,43 @@
 </nav></aside>
 <main class="admin-main">
 <section class="admin-view dashboard" data-panel="dashboard">
-  <div class="admin-title dashboard-title"><div><p class="eyebrow">Centro de control</p><h1>Dashboard</h1><p>Una visión clara de tus ventas, pedidos e inventario.</p></div><button data-owner-only id="dashboardNewProduct" class="primary-btn" type="button">＋ Nuevo producto</button></div>
-  <div class="dashboard-toolbar">
-    <label class="dashboard-period" for="dashboardPeriod">Período de ventas<select id="dashboardPeriod"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label>
+  <div class="admin-title dashboard-title"><div><p class="eyebrow">Centro de control</p><h1>Dashboard</h1><p>Ventas, compras, productos e inventario del período que elijas.</p></div><button data-owner-only id="dashboardNewProduct" class="primary-btn" type="button">＋ Nuevo producto</button></div>
+  <form class="dashboard-toolbar" id="dashboardRangeForm" aria-label="Período del dashboard">
+    <label class="dashboard-period">Período<select id="dashboardPreset"></select></label>
+    <label class="dashboard-date">Desde<input type="date" id="dashboardFrom" required></label>
+    <label class="dashboard-date">Hasta<input type="date" id="dashboardTo" required></label>
+    <button class="primary-btn" id="dashboardApply">Aplicar</button>
     <span id="dashboardSync" class="dashboard-sync" role="status">Esperando datos…</span>
     <div class="dashboard-toolbar-actions"><button id="dashboardRefresh" class="secondary-btn" type="button">↻ Actualizar</button><button id="dashboardExport" class="secondary-btn" type="button">↓ Exportar CSV</button></div>
+  </form>
+  <p class="dashboard-caption" id="dashboardCaption"></p>
+  <div id="dashboardMessage" class="admin-card" hidden></div>
+  <div id="dashboardBody">
+    <div class="stats dashboard-stats dashboard-kpis" id="stats"></div>
+    <div id="dashboardAlerts" class="dashboard-alerts"></div>
+    <div class="dashboard-charts">
+      <section class="admin-card sales-card"><div class="section-head compact"><div><p class="eyebrow">Evolución del negocio</p><h2 id="salesTitle">Ventas por día</h2><p id="salesRange"></p></div></div><div id="salesChart"></div></section>
+      <section class="admin-card"><div class="section-head compact"><div><h2>Estado de pedidos</h2><p>Pedidos del período por etapa.</p></div></div><div id="orderStatusChart"></div></section>
+    </div>
+    <section class="admin-card forecast-card"><div class="section-head compact"><div><p class="eyebrow">Pronóstico</p><h2>Ventas esperadas</h2><p>Estimación según cómo se vendió en las semanas anteriores.</p></div></div><div id="forecast"></div></section>
+    <div class="dash-grid dash-grid-wide">
+      <section class="admin-card"><div class="section-head compact"><div><h2>Productos más vendidos</h2><p>Ranking del período seleccionado.</p></div><div class="segmented" role="group" aria-label="Ordenar productos"><button type="button" data-product-sort="qty" aria-pressed="true">Por unidades</button><button type="button" data-product-sort="revenue" aria-pressed="false">Por importe</button></div></div><div id="topProducts"></div></section>
+      <section class="admin-card"><div class="section-head compact"><div><h2>Ventas por categoría</h2><p>Importe vendido y participación.</p></div></div><div id="categorySales"></div></section>
+    </div>
+    <div class="dash-grid">
+      <section class="admin-card"><div class="section-head compact"><div><h2>Compras y ventas</h2><p>Compras a proveedores frente a lo vendido.</p></div></div><div id="purchasesCard"></div></section>
+      <section class="admin-card"><div class="section-head compact"><div><h2>¿Qué días se vende más?</h2><p>Promedio de ventas por día de la semana.</p></div></div><div id="weekdayChart"></div></section>
+    </div>
+    <div class="dash-grid dash-grid-wide">
+      <section class="admin-card"><div class="section-head compact"><div><h2>Reposición sugerida</h2><p>Productos que se acabarán en menos de 30 días al ritmo actual.</p></div></div><div id="restock"></div></section>
+      <section class="admin-card"><div class="section-head compact"><div><h2>Atención al inventario</h2><p>Productos con 10 unidades o menos.</p></div><button data-owner-only id="dashboardLowStock" class="dashboard-link" type="button">Gestionar →</button></div><div id="lowStock"></div></section>
+    </div>
+    <div class="dash-grid">
+      <section class="admin-card"><div class="section-head compact"><div><h2 id="dashboardRecentTitle">Últimos pedidos</h2><p id="dashboardRecentNote">Los 5 más recientes del período.</p></div><a data-owner-only class="dashboard-link" href="#pedidos">Ver todos →</a></div><div id="recentOrders"></div></section>
+      <section class="admin-card"><div class="section-head compact"><div><h2>Inventario por categoría</h2><p>Unidades disponibles hoy.</p></div><span class="dashboard-badge">Actual</span></div><div id="categorySummary"></div></section>
+    </div>
+    <div class="dashboard-footer"><span>El inventario, los pedidos pendientes, el pronóstico y la reposición usan siempre los datos de hoy; lo demás corresponde al período elegido.</span></div>
   </div>
-  <p class="dashboard-caption">Ventas en soles · Fechas de Perú · Los pagos de esta tienda son simulados.</p>
-  <div class="stats dashboard-stats" id="stats"></div>
-  <div id="dashboardAlerts" class="dashboard-alerts"></div>
-  <div class="dashboard-charts">
-    <section class="admin-card sales-card"><div class="section-head compact"><div><p class="eyebrow">Evolución del negocio</p><h2>Ventas por día</h2><p id="salesRange"></p></div><span class="chart-key"><i></i> Importe de pedidos</span></div><div id="salesChart"></div></section>
-    <section class="admin-card"><div class="section-head compact"><div><h2>Estado de pedidos</h2><p>Distribución del período seleccionado.</p></div></div><div id="orderStatusChart"></div></section>
-  </div>
-  <div class="dash-grid">
-    <section class="admin-card"><div class="section-head compact"><div><h2 id="dashboardRecentTitle">Últimos pedidos</h2><p id="dashboardRecentNote">Los 5 más recientes del período.</p></div><a data-owner-only class="dashboard-link" href="#pedidos">Ver todos →</a></div><div id="recentOrders"></div></section>
-    <section class="admin-card"><div class="section-head compact"><div><h2>Productos más vendidos</h2><p>Clasificados por unidades en el período.</p></div></div><div id="topProducts"></div></section>
-    <section class="admin-card"><div class="section-head compact"><div><h2>Atención al inventario</h2><p>Productos con 10 unidades o menos.</p></div><button data-owner-only id="dashboardLowStock" class="dashboard-link" type="button">Gestionar →</button></div><div id="lowStock"></div></section>
-    <section class="admin-card"><div class="section-head compact"><div><h2>Inventario por categoría</h2><p>Unidades disponibles actualmente.</p></div><span class="dashboard-badge">Actual</span></div><div id="categorySummary"></div></section>
-  </div>
-  <div class="dashboard-footer"><span>Los indicadores de inventario y pedidos pendientes incluyen todo el historial.</span></div>
 </section>
 <section class="admin-view hidden" data-panel="productos"><div class="admin-title"><div><p class="eyebrow">Catálogo</p><h1>Productos</h1><p>Todos los productos del catálogo. Filtra por nombre, categoría o stock y edita cada producto.</p></div><button id="addProduct" class="primary-btn">+ Nuevo producto</button></div>
 <section class="admin-card"><div class="product-filters">
@@ -174,7 +191,8 @@
   </div>
 </div>
 <div id="loginModal" class="modal hidden"><div class="modal-card login-card"><p class="eyebrow">Acceso del equipo</p><h2>Iniciar sesión</h2><form id="loginForm" class="form-grid"><label class="span-2">Correo<input name="email" type="email" required autocomplete="username"></label><label class="span-2">Contraseña<input name="password" type="password" required autocomplete="current-password"></label><p id="loginError" class="login-error span-2 hidden" role="alert"></p><button type="submit" id="loginBtn" class="primary-btn span-2">Entrar</button></form></div></div>
-<div id="toast" class="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../compartido/js/supabase-config.js"></script><script src="../compartido/js/tema.js"></script><script src="../compartido/js/datos.js"></script><script src="../compartido/js/utilidades.js"></script><script src="../compartido/js/producto-detalles.js"></script><script src="../compartido/js/soporte-api.js"></script><script src="acceso.js"></script><script src="panel/metricas.js"></script><script src="panel/panel.js"></script><script src="pedidos/consultas.js"></script><script src="pedidos/pedidos.js"></script>
+<div id="toast" class="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../compartido/js/supabase-config.js"></script><script src="../compartido/js/tema.js"></script><script src="../compartido/js/datos.js"></script><script src="../compartido/js/utilidades.js"></script><script src="../compartido/js/producto-detalles.js"></script><script src="../compartido/js/soporte-api.js"></script><script src="acceso.js"></script><script src="panel/metricas.js"></script><script src="panel/reporte.js"></script>
+<script src="panel/panel.js"></script><script src="pedidos/consultas.js"></script><script src="pedidos/pedidos.js"></script>
 <script src="pedidos/envios.js"></script><script src="catalogo/productos.js"></script><script src="catalogo/categorias.js"></script><script src="catalogo/imagenes.js"></script><script src="catalogo/formulario-producto.js"></script><script src="soporte/bandeja.js"></script><script src="gestion/calculos.js"></script><script src="gestion/api.js"></script><script src="gestion/comun.js"></script><script src="gestion/empleados.js"></script><script src="gestion/contabilidad.js"></script><script src="gestion/ventas-compras.js"></script><script src="usuarios/usuarios.js"></script><script src="panel/navegacion.js"></script><script src="principal.js"></script>
 <script src="tablas-moviles.js"></script>
 <script src="../compartido/js/animaciones.js"></script></body></html>
