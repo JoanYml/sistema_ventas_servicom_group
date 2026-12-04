@@ -3,7 +3,7 @@
 //  Tarifas de envío por distrito, sucursales para recoger y monto
 //  desde el que el envío es gratis. Solo el administrador las edita.
 //  Tablas en Supabase: delivery_options y store_settings
-//  (supabase/envios_checkout.sql).
+//  (supabase/07_envios_checkout.sql).
 // ============================================================
 let deliveryDirty=false,deliverySaving=false;
 
@@ -35,7 +35,7 @@ function renderDeliverySettings(force){
   deliveryDirty=false;
   const body=card.querySelector(".delivery-body"),cfg=getDB().delivery;
   if(!cfg){
-    body.innerHTML=`<p class="orders-caption">Para usar tarifas de envío y recojo, ejecuta <b>supabase/envios_checkout.sql</b> en el SQL Editor de Supabase y actualiza esta página.</p>`;
+    body.innerHTML=`<p class="orders-caption">Para usar tarifas de envío y recojo, ejecuta <b>supabase/07_envios_checkout.sql</b> en el SQL Editor de Supabase y actualiza esta página.</p>`;
     return;
   }
   const list=kind=>cfg.options.filter(o=>o.kind===kind);

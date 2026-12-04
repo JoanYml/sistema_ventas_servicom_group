@@ -38,7 +38,7 @@ function updateOrdersBadge(){const pending=summarizeAdminOrders(getDB().orders).
 function resetOrderFilters(){
   $("#orderSearch").value="";$("#orderStatusFilter").value="all";$("#orderDateFrom").value="";$("#orderDateTo").value="";$("#orderSort").value="newest";ordersPage=1;renderOrdersTable();
 }
-// Cómo se pagó el pedido (supabase/pagos.sql guarda customer.payment)
+// Cómo se pagó el pedido (supabase/09_pagos.sql guarda customer.payment)
 const ORDER_PAY_METHODS={yape:"Yape",visa:"Visa",debvisa:"Visa Débito",master:"Mastercard",debmaster:"Mastercard Débito",amex:"American Express",diners:"Diners Club",account_money:"Saldo de Mercado Pago",credit_card:"Tarjeta de crédito",debit_card:"Tarjeta de débito"};
 function orderPaymentNote(p){
   if(!p)return `<p class="order-demo-note">Pedido anterior a los pagos con Mercado Pago (pago simulado).</p>`;

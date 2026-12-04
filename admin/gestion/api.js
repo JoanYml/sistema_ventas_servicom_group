@@ -1,5 +1,5 @@
 function managementError(error){
- if(['PGRST202','PGRST205','42P01','42883'].includes(error?.code))return 'Falta activar estos módulos. Ejecuta supabase/gestion_empresarial.sql en el SQL Editor de Supabase.';
+ if(['PGRST202','PGRST205','42P01','42883'].includes(error?.code))return 'Falta activar estos módulos. Ejecuta supabase/03_gestion_empresarial.sql en el SQL Editor de Supabase.';
  if(error?.code==='23505')return 'Ya existe ese documento, código o registro. Revisa si la operación se guardó antes de volver a enviarla.';
  if(error?.code==='23514'||error?.code==='23502'||error?.code==='22P02'||error?.code==='22003')return 'Revisa los campos obligatorios, las fechas y los importes.';
  if(error?.code==='P0001')return error.message;

@@ -1,6 +1,6 @@
 // ============================================================
 //  Dashboard: rango de fechas, agrupación, pronóstico y reposición
-//  Trabaja con lo que devuelve get_dashboard_report (supabase/dashboard.sql).
+//  Trabaja con lo que devuelve get_dashboard_report (supabase/08_dashboard.sql).
 //  Son funciones puras: no tocan la página, así se pueden probar solas.
 // ============================================================
 

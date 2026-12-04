@@ -14,7 +14,3 @@ function shiftDashboardDay(day,amount){
   return date.toISOString().slice(0,10);
 }
 function dashboardNumber(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,n):0}
-function dashboardChange(current,previous){
-  if(!previous)return current?null:0;
-  return (current-previous)/previous*100;
-}

@@ -1,6 +1,6 @@
 function supportErrorText(error,admin=false){
   if(["PGRST202","PGRST205","42P01","42883"].includes(error?.code))return admin?
-    "Falta activar la bandeja de atención. Ejecuta supabase/soporte.sql en el SQL Editor de Supabase.":
+    "Falta activar la bandeja de atención. Ejecuta supabase/02_soporte.sql en el SQL Editor de Supabase.":
     "La atención del equipo aún no está disponible. Puedes seguir usando las preguntas frecuentes e intentarlo más tarde.";
   if(error?.code==="P0001")return error.message;
   return "No se pudo conectar con atención. Comprueba tu conexión e inténtalo de nuevo.";

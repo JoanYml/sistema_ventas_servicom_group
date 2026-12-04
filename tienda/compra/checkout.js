@@ -1,6 +1,6 @@
 // ============================================================
 //  Compra: datos, entrega (envío o recojo), comprobante y pago
-//  El servidor (api/pago.js + supabase/pagos.sql) vuelve a validar
+//  El servidor (api/pago.js + supabase/09_pagos.sql) vuelve a validar
 //  todo, recalcula precios y envío y cobra con Mercado Pago; aquí
 //  solo se muestra el cálculo al cliente.
 // ============================================================

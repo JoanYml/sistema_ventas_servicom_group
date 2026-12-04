@@ -42,7 +42,7 @@ function createHandler({fetcher=globalThis.fetch,env=process.env}={}){
    if(!UUID.test(identity.data?.id||''))throw new APIError(502,'UPSTREAM_UNAVAILABLE','SUPABASE_URL no devolvió una respuesta válida de Supabase Auth. Revisa la URL del proyecto en Vercel.');
    actor=identity.data.id;
    const role=await request('/rest/v1/rpc/get_my_staff_role',{method:'POST',data:{},user:true});
-   if(!role.ok)throw new APIError(503,'SETUP_REQUIRED','No se pudo comprobar el rol en Supabase. Revisa la instalación de roles.sql y usuarios_auditoria.sql en ese mismo proyecto.');
+   if(!role.ok)throw new APIError(503,'SETUP_REQUIRED','No se pudo comprobar el rol en Supabase. Revisa la instalación de 04_roles.sql y 06_usuarios_auditoria.sql en ese mismo proyecto.');
    if(role.data!=='admin')throw new APIError(403,'FORBIDDEN','Sólo el administrador puede gestionar cuentas.');
    if(req.method==='GET')return respond(res,200,{ready:true});
    if(!(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))throw new APIError(415,'INVALID_BODY','Usa un formulario JSON.');

@@ -1,14 +1,14 @@
 -- ============================================================
 --  Servicom Group · Datos de demostración: un año de ventas y compras
---  (complementa ventas_demo.sql)
+--  (complementa 01_ventas_demo.sql)
 --
 --  Ejecutar COMPLETO en Supabase → SQL Editor → Run, después de
---  ventas_contabilidad.sql. Se puede ejecutar más de una vez: no duplica nada.
+--  05_ventas_contabilidad.sql. Se puede ejecutar más de una vez: no duplica nada.
 --
 --  Ventas: pedidos DEMO-VENTA-0121 en adelante, del 4/12/2025 al 4/12/2026,
 --   con temporadas de Perú (campaña escolar, gratificaciones, Cyber,
 --   Navidad), más ventas los sábados y un crecimiento a lo largo del año.
---   Completa los días que ventas_demo.sql dejó vacíos. Clientes ficticios.
+--   Completa los días que 01_ventas_demo.sql dejó vacíos. Clientes ficticios.
 --   No descuenta stock (son ventas históricas de ejemplo).
 --   Sus ingresos se registran solos en Contabilidad, como cualquier pedido.
 --
@@ -72,7 +72,7 @@ declare
   v_pn       integer := 0;
 begin
   if to_regclass('public.finance_order_sales') is null then
-    raise exception 'Ejecuta primero supabase/ventas_contabilidad.sql.';
+    raise exception 'Ejecuta primero supabase/05_ventas_contabilidad.sql.';
   end if;
   perform pg_advisory_xact_lock(hashtext('servicom_demo_compras_ventas_v1')::bigint);
 

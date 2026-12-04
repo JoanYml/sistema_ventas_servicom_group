@@ -1,6 +1,6 @@
 // ============================================================
 //  Dashboard del panel
-//  Datos: get_dashboard_report (supabase/dashboard.sql), según el
+//  Datos: get_dashboard_report (supabase/08_dashboard.sql), según el
 //  rango elegido. Cálculos de agrupación, pronóstico y reposición:
 //  admin/panel/reporte.js
 // ============================================================
@@ -299,7 +299,7 @@ function renderDashboard(){
     const missing=report?.error&&["PGRST202","42883"].includes(report.error.code);
     $("#dashboardBody").hidden=true;
     $("#dashboardMessage").hidden=false;
-    $("#dashboardMessage").innerHTML=dashboardEmpty(missing?"Falta activar el dashboard por fechas":"No se pudo cargar el dashboard",missing?"Ejecuta supabase/dashboard.sql en el SQL Editor de Supabase y actualiza esta página.":(report?.error?.message||"Comprueba la conexión y pulsa «Actualizar»."));
+    $("#dashboardMessage").innerHTML=dashboardEmpty(missing?"Falta activar el dashboard por fechas":"No se pudo cargar el dashboard",missing?"Ejecuta supabase/08_dashboard.sql en el SQL Editor de Supabase y actualiza esta página.":(report?.error?.message||"Comprueba la conexión y pulsa «Actualizar»."));
     renderDashboardSync();return;
   }
   $("#dashboardBody").hidden=false;$("#dashboardMessage").hidden=true;
