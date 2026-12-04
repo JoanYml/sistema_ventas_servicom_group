@@ -1,0 +1,132 @@
+/* ============================================================
+   Panel de administración: ajustes para celulares y tablets
+   Se carga después de las demás hojas. El diseño de escritorio
+   queda igual.
+   - Las tablas se muestran como tarjetas (con tablas-moviles.js).
+   - Las pestañas del panel quedan fijas arriba al bajar.
+   - Botones de al menos 40 px y campos de 16 px (sin zoom en iOS).
+   ============================================================ */
+
+/* ---------- Pantallas táctiles de cualquier tamaño ---------- */
+@media (max-width:700px),(pointer:coarse){
+  .admin-main input:not([type=checkbox]):not([type=radio]),
+  .admin-main select,.admin-main textarea,
+  .modal-card input:not([type=checkbox]):not([type=radio]),
+  .modal-card select,.modal-card textarea{font-size:16px}
+  .mini-btn{min-height:40px;padding:8px 14px;font-size:13px}
+  .dashboard-link{min-height:36px;display:inline-flex;align-items:center}
+  .admin-main summary{min-height:40px;display:flex;align-items:center}
+  .admin-main input[type=checkbox]{width:20px;height:20px}
+  .sidebar-link{min-height:44px}
+  .order-open-btn{min-height:40px}
+  .close-btn{width:44px;height:44px}
+  .topbar .theme-switch{min-width:44px;min-height:44px}
+}
+
+/* ---------- Tablas como tarjetas (celulares) ---------- */
+@media screen and (max-width:700px){
+  .table-wrap:has(> .mobile-cards),
+  .orders-table-wrap:has(> .mobile-cards){overflow:visible;background:transparent;border:0}
+  .mobile-cards{min-width:0!important;width:100%;border-collapse:separate}
+  .mobile-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .mobile-cards tbody{display:block}
+  .mobile-cards tr{
+    display:block;margin:0 0 12px;padding:6px 14px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+    box-shadow:var(--shadow-sm)
+  }
+  .mobile-cards td{
+    display:block;position:relative;width:auto;max-width:none!important;min-width:0!important;
+    padding:10px 0 10px min(38%,140px)!important;border:0;border-bottom:1px solid var(--line-soft);
+    font-size:14px;white-space:normal!important;overflow-wrap:anywhere;text-align:left;min-height:44px
+  }
+  .mobile-cards td:last-child{border-bottom:0}
+  /* Título de la columna a la izquierda de cada dato */
+  .mobile-cards td::before{
+    content:attr(data-label);position:absolute;left:0;top:13px;width:calc(min(38%,140px) - 12px);
+    font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.35;
+    text-transform:uppercase;color:var(--muted);overflow-wrap:normal
+  }
+  /* La primera celda funciona como título de la tarjeta */
+  .mobile-cards td:first-child{font-size:15px;padding:12px 0 10px!important}
+  .mobile-cards td:first-child::before{display:none}
+  /* Celdas sin título (acciones) o que ocupan toda la fila */
+  .mobile-cards td[data-label=""],.mobile-cards td.mobile-cards-full{padding-left:0!important}
+  .mobile-cards td[data-label=""]::before,.mobile-cards td.mobile-cards-full::before{display:none}
+  .mobile-cards tr:has(> td.mobile-cards-full:only-child){padding:4px 14px;box-shadow:none;border-style:dashed;background:transparent}
+  /* Textos secundarios debajo del principal */
+  .mobile-cards .order-cell-secondary{font-size:12.5px}
+  .mobile-cards b+.order-cell-secondary{display:block!important;margin-top:3px}
+  /* Controles dentro de las tarjetas */
+  .mobile-cards td input:not([type=checkbox]),.mobile-cards td select{width:100%;max-width:200px;min-height:42px}
+  .mobile-cards .stock-cell{flex-wrap:wrap}
+  .mobile-cards .stock-cell input{max-width:110px}
+  .mobile-cards .row-actions{gap:8px}
+  .mobile-cards .row-actions .mini-btn{flex:1;white-space:nowrap}
+  .mobile-cards .order-open-btn{width:100%;justify-content:center}
+  .mobile-cards td[data-label=""] button,.mobile-cards td[data-label="Acciones"] button{min-height:40px}
+  .dark-mode .mobile-cards tr{background:#111827;border-color:#26324a}
+  .dark-mode .mobile-cards td{border-bottom-color:#26324a}
+}
+
+/* ---------- Celulares (hasta 700 px) ---------- */
+@media screen and (max-width:700px){
+  /* Cabecera: se queda arriba y se va al bajar; las pestañas sí quedan fijas */
+  .topbar{position:static;padding:10px 14px;gap:6px 10px}
+  .topbar .brand{font-size:15px;gap:8px;min-width:0;flex:1 1 220px}
+  .topbar .brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar .brand-mark{width:34px;height:34px}
+  .topbar nav{flex:1 1 auto;justify-content:flex-end;gap:4px;flex-wrap:nowrap}
+  .topbar nav>a,.topbar nav>button:not(.theme-switch){min-height:40px;display:inline-flex;align-items:center;padding:8px 10px;font-size:13px}
+
+  .sidebar{position:sticky;top:0;z-index:15;padding:8px 12px 0;background:var(--surface);box-shadow:0 6px 16px rgba(11,18,32,.06)}
+  .dark-mode .sidebar{background:#111827}
+  .staff-session{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:2px 4px 8px;margin:0;font-size:12px}
+  .staff-session span{font-size:12px}
+  /* Pestañas deslizables con un degradado que indica que hay más */
+  .sidebar-nav{
+    gap:4px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)
+  }
+  .sidebar-nav::-webkit-scrollbar{display:none}
+  .sidebar-link{padding:10px 14px;font-size:14px;scroll-snap-align:start}
+  .sidebar-nav .sidebar-link:last-of-type{margin-right:40px}
+
+  .admin-main{padding:0 14px;margin:18px auto 40px}
+  .admin-title h1{font-size:28px}
+  .admin-title p{font-size:14px}
+  /* Los botones principales de cada sección ocupan todo el ancho */
+  .admin-title>.primary-btn,.admin-title>.secondary-btn,.admin-title>button{width:100%;min-height:46px}
+  .admin-card{padding:18px 16px}
+
+  /* Ventanas del panel: se abren como hoja desde abajo (el inicio de sesión queda centrado) */
+  .modal:not(#loginModal){padding:0;place-items:end center}
+  .modal:not(#loginModal) .modal-card,
+  .modal:not(#loginModal) .modal-card:has(#productForm){
+    width:100%;max-width:none;max-height:94vh;max-height:94dvh;padding:22px 16px;
+    padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;border-bottom:0
+  }
+  .modal-close{right:10px;top:10px}
+  #loginModal .modal-card{width:calc(100% - 8px)}
+
+  /* Filtros de pedidos en una columna para que las fechas no se corten */
+  .orders-filters{grid-template-columns:minmax(0,1fr)!important}
+  .orders-filters>label{grid-column:auto!important}
+
+  /* Paginación y barras de acciones cómodas */
+  .business-pagination,.users-page-actions{gap:10px;flex-wrap:wrap}
+  .business-pagination button,.users-page-actions button{min-height:42px;flex:1}
+}
+
+/* ---------- Celulares muy angostos (hasta 360 px) ---------- */
+@media screen and (max-width:360px){
+  .topbar .brand span{font-size:14px}
+  .topbar nav>a{padding:8px 6px}
+  .admin-main{padding:0 10px}
+}
+
+/* En pantallas de 340 px o menos, el título de cada dato va arriba */
+@media screen and (max-width:340px){
+  .mobile-cards td{padding-left:0!important}
+  .mobile-cards td::before{position:static;display:block;width:auto;margin-bottom:4px}
+}
