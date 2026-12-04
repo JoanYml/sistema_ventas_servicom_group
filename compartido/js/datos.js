@@ -48,7 +48,7 @@ function rememberOrder(order){
   localStorage.setItem(MY_ORDERS_KEY,JSON.stringify(list.slice(0,100)));
 }
 
-// Envíos y recojo: tarifas por distrito, sucursales y monto de envío gratis (supabase/envios_checkout.sql)
+// Envíos y recojo: tarifas por distrito, sucursales y monto de envío gratis (supabase/07_envios_checkout.sql)
 function rowToDeliveryOption(r){
   return{id:r.id,kind:r.kind,name:r.name,price:Number(r.price),detail:r.detail||"",active:r.active!==false,sort:r.sort||0};
 }
@@ -65,7 +65,7 @@ async function fetchDeliveryConfig(c){
       threshold:settings.data[0]?Number(settings.data[0].free_shipping_threshold):DEFAULT_FREE_SHIPPING
     };
   }catch(err){
-    // Si aún no se ejecutó envios_checkout.sql, la tienda sigue funcionando sin estas opciones
+    // Si aún no se ejecutó 07_envios_checkout.sql, la tienda sigue funcionando sin estas opciones
     console.warn("No se pudieron cargar las opciones de entrega",err);
     return null;
   }
@@ -146,13 +146,6 @@ async function apiUpdateOrderStatus(id,status,expectedStatus){
   const res=await query.select("id,created_at,customer,items,total,status");
   return rowToOrder(oneRow(res,"El pedido cambió o no tienes permiso. Actualiza el listado y vuelve a intentarlo."));
 }
-async function apiCreateOrder(customer,items){
-  const res=await requireClient().rpc("create_order",{p_customer:customer,p_items:items});
-  if(res.error)throw res.error;
-  rememberOrder(res.data);
-  await refreshDB();
-  return res.data;
-}
 
 // Buscar un pedido por número y DNI (desde cualquier dispositivo)
 async function apiFindOrder(id,dni){
@@ -180,7 +173,7 @@ async function apiSaveFreeShipping(amount){
   return Number(oneRow(res,"No se pudo guardar: la sesión venció o no tienes permiso").free_shipping_threshold);
 }
 
-// Dashboard: reporte del rango elegido (supabase/dashboard.sql).
+// Dashboard: reporte del rango elegido (supabase/08_dashboard.sql).
 // Si falla, se guarda el error para mostrar un aviso sin romper el panel.
 async function fetchDashboardReport(c){
   if(!adminDashboardRange)return null;

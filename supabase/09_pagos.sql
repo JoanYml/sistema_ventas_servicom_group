@@ -1,6 +1,6 @@
 -- ============================================================
 --  Servicom Group · Pagos con Mercado Pago (script 9)
---  Ejecutar después de envios_checkout.sql. Se puede ejecutar
+--  Ejecutar después de 07_envios_checkout.sql. Se puede ejecutar
 --  más de una vez.
 --
 --  Flujo:

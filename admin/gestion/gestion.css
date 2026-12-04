@@ -68,7 +68,7 @@ button.business-stat:hover{transform:translateY(-2px);border-color:var(--brand)}
 .business-audit-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--ink)}
 .business-audit-row span,.business-audit-row small{font-size:11px;color:var(--muted)}
 .business-audit-row small{grid-column:1/-1;overflow-wrap:anywhere}
-.business-dialog-open,.management-dialog-open{overflow:hidden}
+.management-dialog-open{overflow:hidden}
 .management-modal-card{width:min(860px,100%);padding:30px;max-height:calc(100dvh - 40px);overflow:auto;color:var(--text)}
 .management-modal-card h2{margin:0 35px 20px 0;font-size:23px;color:var(--ink)}
 .management-modal-card h3{font-size:15px;color:var(--ink);margin:24px 0 14px}

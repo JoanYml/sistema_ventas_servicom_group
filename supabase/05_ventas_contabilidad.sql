@@ -1,8 +1,8 @@
 -- Ventas → Ingreso general automático (sin sucursal); compras manuales.
--- Ejecutar completo DESPUÉS de roles.sql. Conserva los asientos existentes.
+-- Ejecutar completo DESPUÉS de 04_roles.sql. Conserva los asientos existentes.
 begin;
 do $$ begin
-  if to_regprocedure('public.staff_can(text)') is null then raise exception 'Ejecuta primero roles.sql.';end if;
+  if to_regprocedure('public.staff_can(text)') is null then raise exception 'Ejecuta primero 04_roles.sql.';end if;
 end $$;
 alter table public.finance_journals add column if not exists source text not null default 'manual' check(source in ('manual','order','purchase'));
 alter table public.finance_journals add column if not exists order_id text unique;

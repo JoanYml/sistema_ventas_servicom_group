@@ -116,15 +116,6 @@ h2{font-weight:700}
 .dark-mode .toast{background:var(--surface-3);color:var(--ink);border:1px solid var(--line)}
 .toast-action{background:var(--lime)!important;color:#15163B!important;border:0!important;border-radius:99px!important;font-weight:700}
 
-/* ---------- 4. Decoraciones reutilizables ---------- */
-/* Capa de circuitos o puntos detrás del contenido (se colorea con --decor) */
-.con-circuito,.con-puntos{position:relative;isolation:isolate}
-.con-circuito::after,.con-puntos::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--decor)
-}
-.con-circuito::after{-webkit-mask:var(--circuito) 0 0/220px repeat;mask:var(--circuito) 0 0/220px repeat}
-.con-puntos::after{-webkit-mask:var(--puntos) 0 0/22px repeat;mask:var(--puntos) 0 0/22px repeat}
-
 /* ============================================================
    TIENDA
    ============================================================ */

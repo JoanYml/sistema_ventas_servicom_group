@@ -17,7 +17,7 @@ function financeSourceSales(){
 }
 function renderFinanceSales(){
  const status=financeData.sales,installed=status.installed;
- $('#financeSalesState').textContent=installed?`Ingresos automáticos en Ingreso general · ${status.posted} ventas contabilizadas · ${status.pending} pendientes en todo el historial. Cuenta de destino: ${status.settings.cash_account}.`:'Para registrar las ventas automáticamente ejecuta completo supabase/ventas_contabilidad.sql en Supabase, después de roles.sql.';
+ $('#financeSalesState').textContent=installed?`Ingresos automáticos en Ingreso general · ${status.posted} ventas contabilizadas · ${status.pending} pendientes en todo el historial. Cuenta de destino: ${status.settings.cash_account}.`:'Para registrar las ventas automáticamente ejecuta completo supabase/05_ventas_contabilidad.sql en Supabase, después de 04_roles.sql.';
  $('#financeSalesRetry').disabled=!installed||!status.pending;$('#financeSalesConfigure').classList.toggle('hidden',!installed||staffRole!=='admin');
  const rows=financeSourceSales(),page=paginateAdminOrders(rows,financeSalesPage,10);financeSalesPage=page.page;
  $('#financeSalesSummary').innerHTML=financeMetric('Ventas del período',rows.reduce((n,s)=>n+financeCents(s.amount),0),'Total histórico de los pedidos')+financeMetric('Ingresos contabilizados',rows.filter(s=>s.status!=='pending').reduce((n,s)=>n+financeCents(s.amount),0),'Ingreso general · Sin sucursal')+`<div class="business-stat"><small>Pendientes del período</small><strong>${rows.filter(s=>s.status==='pending').length}</strong><span>Revisa períodos cerrados o incidencias</span></div>`;

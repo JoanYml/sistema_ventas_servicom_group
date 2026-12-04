@@ -1,7 +1,7 @@
--- Usuarios del panel e historial de acciones. Ejecutar DESPUÉS de ventas_contabilidad.sql.
+-- Usuarios del panel e historial de acciones. Ejecutar DESPUÉS de 05_ventas_contabilidad.sql.
 begin;
 do $$ begin
- if to_regclass('public.finance_order_sales') is null then raise exception 'Ejecuta primero ventas_contabilidad.sql y sus requisitos.';end if;
+ if to_regclass('public.finance_order_sales') is null then raise exception 'Ejecuta primero 05_ventas_contabilidad.sql y sus requisitos.';end if;
 end $$;
 create table if not exists public.staff_profiles(
  user_id uuid primary key references auth.users(id) on delete cascade,

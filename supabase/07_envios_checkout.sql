@@ -63,7 +63,7 @@ insert into public.delivery_options (kind, name, price, detail, sort) values
   ('recojo', 'Sucursal Nuevo Chimbote',  0, '[Dirección de la sucursal de Nuevo Chimbote] · [Horario de atención]', 2)
 on conflict (kind, name) do nothing;
 
--- ---------- 2. CREAR PEDIDO (reemplaza la versión de schema.sql) ----------
+-- ---------- 2. CREAR PEDIDO (reemplaza la versión de 01_schema.sql) ----------
 -- Además de lo anterior, valida la forma de entrega y el comprobante,
 -- calcula el envío en el servidor y lo suma al total.
 -- Los datos nuevos se guardan dentro de "customer" para no cambiar la tabla:

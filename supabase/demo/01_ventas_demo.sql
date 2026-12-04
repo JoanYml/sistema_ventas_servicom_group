@@ -1,6 +1,6 @@
 -- Servicom Group · Ventas ficticias para la exposición universitaria.
 -- Ejecutar COMPLETO en Supabase → SQL Editor → New query → Run.
--- Requiere los módulos existentes, incluido ventas_contabilidad.sql.
+-- Requiere los módulos existentes, incluido 05_ventas_contabilidad.sql.
 -- Añade hasta 120 pedidos DEMO-VENTA-0001…0120 con clientes ficticios.
 -- Conserva productos, stock, usuarios y pedidos existentes. No descuenta
 -- existencias: son ejemplos históricos, no compras nuevas en la tienda.
@@ -29,14 +29,14 @@ declare
   v_rows integer;
 begin
   if to_regclass('public.orders') is null or to_regclass('public.products') is null then
-    raise exception 'Instala primero supabase/schema.sql y los módulos del proyecto.';
+    raise exception 'Instala primero supabase/01_schema.sql y los módulos del proyecto.';
   end if;
   if to_regclass('public.finance_order_sales') is null or not exists (
     select 1 from pg_trigger
     where tgrelid='public.orders'::regclass and tgname='finance_capture_order'
       and tgenabled in ('O','A') and not tgisinternal
   ) then
-    raise exception 'Ejecuta primero supabase/ventas_contabilidad.sql para integrar los ingresos de demostración.';
+    raise exception 'Ejecuta primero supabase/05_ventas_contabilidad.sql para integrar los ingresos de demostración.';
   end if;
 
   -- Impide que dos ejecuciones simultáneas carguen el mismo lote.

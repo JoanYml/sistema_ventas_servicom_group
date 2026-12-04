@@ -1,4 +1,4 @@
--- Ejecutar una vez en Supabase → SQL Editor, después de schema.sql.
+-- Ejecutar una vez en Supabase → SQL Editor, después de 01_schema.sql.
 -- Migración aditiva e idempotente: no modifica productos, pedidos ni administradores.
 begin;
 
